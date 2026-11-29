@@ -40,6 +40,10 @@ One P5 alias points to a canonical label (a short code, not an ID). It is not ad
 
 Pins come from anonymous git reads of each sibling's main head and tags on 2026-11-29. GitHub Releases were not inventoried, and sibling Actions runs were not queried through the API. The run IDs in sources.json are the ones cited in the P5 ledger; the integrity check tests their format and membership only.
 
+## D-09 Shared test policy (recommended, awaiting owner)
+
+policy/test-policy.md states one shared vocabulary and rules, traced to portfolio sources. Recommendation: adopt it as the rule for the five packs. Product packs link to it and do not copy it.
+
 ## D-08 Release tag (owner item)
 
 The Phase 5 release tag is the owner's decision. This stack does not tag or release.

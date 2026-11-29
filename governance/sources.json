@@ -3,7 +3,7 @@
   "note": "Phase 1 evidence spine. Pins were read from each sibling repository's main head and tag refs on 2026-11-29 (git ls-remote, anonymous read). Tags are peeled to their commit. Suite run IDs are the ones cited in the P5 findings ledger; they are inventory entries checked for format and membership offline, not live HTTP checks. Releases are not inventoried: sibling tags exist, no GitHub Release objects were read.",
   "repository": "Jayami123/qa-governance-exploratory",
   "timezone": "Asia/Colombo",
-  "last_verified": "2026-11-29 12:15 Asia/Colombo",
+  "last_verified": "2026-11-29 12:20 Asia/Colombo",
   "timeout_margin_minutes": 10,
   "jobs": {
     "governance": {
@@ -24,6 +24,16 @@
       "head_sha": "84f294ed8913b93a1223609027e0a532716135db",
       "conclusion": "success",
       "duration_minutes": 1
+    },
+    {
+      "id": 46235205334,
+      "url": "https://github.com/Jayami123/qa-governance-exploratory/actions/runs/46235205334",
+      "workflow": "governance",
+      "event": "pull_request",
+      "head_sha": "75c1393d4f9a14cfc5181f9886fec36fa88f5e84",
+      "conclusion": "success",
+      "duration_minutes": 1,
+      "note": "Phase 1 PR #3 head. Job started 06:49:25Z, completed 06:49:44Z (19 s, rounded up)."
     }
   ],
   "releases": [],
@@ -66,7 +76,14 @@
         "p5-closeout": "c2378805f903d3605bcd1dede06d2340d4ad003d"
       },
       "releases": [],
-      "runs": [42973672650, 42974221754, 42980434504, 42996226683, 43003908792, 43426196801],
+      "runs": [
+        42973672650,
+        42974221754,
+        42980434504,
+        42996226683,
+        43003908792,
+        43426196801
+      ],
       "run_source": "run IDs cited in docs/findings/ledger.json (evidence.runId and verification.runId)"
     },
     "k6-load-concurrency-suite": {
