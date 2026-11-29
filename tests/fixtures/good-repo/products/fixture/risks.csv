@@ -1,0 +1,3 @@
+risk_id,risk,context,impact_rationale,likelihood_evidence,confidence,mitigation,residual_decision,owner_role,review_trigger
+FIX-R-001,Synthetic risk one,Synthetic context used only by the unit tests,Impact anchored to the fixture rubric: a wrong status would mislead one reader,Likelihood anchored to the fixture rubric: the check runs on every change,Medium,Fixture mitigation: a unit test,Not yet decided,the maintainer,Any change to the fixture schema
+FIX-R-002,Synthetic risk two,Synthetic context used only by the unit tests,Impact anchored to the fixture rubric: a gated row must never read as a pass,Likelihood anchored to the fixture rubric: rare,Low,Fixture mitigation: a negative test,Not yet decided,the maintainer,Any change to the status vocabulary

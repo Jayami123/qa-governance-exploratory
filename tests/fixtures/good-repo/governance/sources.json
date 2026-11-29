@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "note": "Synthetic fixture. Run 1234567 is not a real measurement of this repository.",
+  "repository": "Jayami123/qa-governance-exploratory",
+  "timezone": "Asia/Colombo",
+  "last_verified": "2026-11-29 11:40 Asia/Colombo",
+  "timeout_margin_minutes": 10,
+  "jobs": {
+    "governance": {
+      "workflow": ".github/workflows/governance.yml",
+      "job": "governance",
+      "measured_runtime_minutes": 2
+    }
+  },
+  "runs": [
+    {
+      "id": 1234567,
+      "url": "https://github.com/Jayami123/qa-governance-exploratory/actions/runs/1234567",
+      "conclusion": "success",
+      "duration_minutes": 2
+    }
+  ],
+  "releases": []
+}

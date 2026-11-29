@@ -1,0 +1,43 @@
+name: governance
+
+# P7 governance gate. Runs the two stdlib tools and their unit tests on every pull
+# request and on pushes to main. No product is started and no secrets are used.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    name: governance checks
+    runs-on: ubuntu-24.04
+    # Budget: 25 minutes minus the step caps below (5 x 3 = 15) leaves a margin of 10.
+    # The measured runtime and its margin are recorded in governance/sources.json.
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+      - name: set up cpython
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        timeout-minutes: 3
+        with:
+          python-version: "3.12.8"
+      - name: unit tests
+        run: python3 -m unittest discover -s tests -v
+        timeout-minutes: 3
+      - name: regenerate coverage matrices and fail on any diff
+        run: python3 tools/build_matrix.py && test -z "$(git status --porcelain -- products)"
+        timeout-minutes: 3
+      - name: integrity checker
+        run: python3 tools/check_integrity.py
+        timeout-minutes: 3
