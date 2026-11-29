@@ -1,0 +1,6 @@
+case_id,subcase_id,risk_id,suite,evidence_ref,implementation_status,outcome,residual_gap
+FIX-001,a,FIX-R-001,fixture-suite,https://github.com/Jayami123/qa-governance-exploratory/actions/runs/1234567,execution-evidence,covered,
+FIX-002,a,FIX-R-001,fixture-suite,,source-present,partial,no execution evidence yet
+FIX-003,a,FIX-R-002,fixture-suite,,gated,gated,gated on a later phase
+FIX-004,a,FIX-R-002,fixture-suite,,named-skip,named-skip,named skip is never a pass
+FIX-005,a,FIX-R-002,fixture-suite,,planned,uncovered,not yet written
