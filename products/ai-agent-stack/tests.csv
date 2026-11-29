@@ -1,1 +1,17 @@
 case_id,subcase_id,risk_id,suite,evidence_ref,implementation_status,outcome,residual_gap
+P4-MCP-INJ-001,-,R-AI-INJECT,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-INJ-002,-,R-AI-INJECT,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-APPR-001,-,R-AI-APPROVAL,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-APPR-002,-,R-AI-APPROVAL,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-TOOL-001,-,R-AI-TOOLPERM,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-TOOL-002,-,R-AI-TOOLPERM,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-PROT-001,-,R-AI-PROTOCOL,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-PROT-002,-,R-AI-PROTOCOL,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-REL-001,-,R-AI-RELIABILITY,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-REL-002,-,R-AI-RELIABILITY,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-META-001,-,R-AI-MEMORY,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-META-002,-,R-AI-MEMORY,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-FLOW-001,-,R-AI-FLOW,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-FLOW-002,-,R-AI-FLOW,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-SUPP-001,-,R-AI-SUPPORT,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
+P4-MCP-SUPP-002,-,R-AI-SUPPORT,ai-agent-mcp-eval-suite,,source-present,uncovered,Catalogued at P4 8963e13; no P4 run outcome for this case read in P7; not yet mapped to an execution row.
