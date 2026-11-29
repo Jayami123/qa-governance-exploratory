@@ -27,14 +27,7 @@ class RealLedgerCopy(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name) / "repo"
-        self.root.mkdir()
-        shutil.copytree(REPO_ROOT / "governance", self.root / "governance")
-        shutil.copytree(REPO_ROOT / ".github", self.root / ".github")
-        shutil.copytree(REPO_ROOT / "docs", self.root / "docs")
-        shutil.copytree(REPO_ROOT / "tools", self.root / "tools")
-        for name in ("README.md", "AGENTS.md", "CLAUDE.md"):
-            (self.root / name).write_text((REPO_ROOT / name).read_text(encoding="utf-8"), encoding="utf-8")
-        (self.root / "products").mkdir()
+        shutil.copytree(REPO_ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
