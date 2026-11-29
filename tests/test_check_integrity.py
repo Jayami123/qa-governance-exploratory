@@ -130,7 +130,7 @@ class EvidenceAndInventoryTests(FixtureTestBase):
 
     def test_external_link_is_not_accepted_as_evidence(self) -> None:
         self.edit(REPORT, "Evidence: products/fixture/tests.csv;", "Evidence: https://example.com/report;")
-        self.assertFailsWith("EVID", "only this repository's run and release links")
+        self.assertFailsWith("EVID", "only this repository's or an inventoried sibling suite's run and release links")
 
     def test_ledger_id_must_exist(self) -> None:
         self.edit(REPORT, "ledger:products/fixture/tests.csv#FIX-001", "ledger:products/fixture/tests.csv#FIX-099")
@@ -175,7 +175,7 @@ class EmbargoTests(FixtureTestBase):
     def test_embargo_status_other_than_embargoed_fails(self) -> None:
         path = self.root / "governance" / "embargo-ids.json"
         path.write_text(json.dumps({"schema_version": 1, "entries": [{"id": "FIX-EMB-001", "status": "public"}]}), encoding="utf-8")
-        self.assertFailsWith("EMB", "Phase 0 allows only 'embargoed'")
+        self.assertFailsWith("EMB", "allowed: embargoed, held-private, deferred, status-conflict")
 
 
 class WorkflowBudgetTests(FixtureTestBase):

@@ -17,6 +17,12 @@ Checks, with the error code shown in brackets:
            *-latest); third-party actions are pinned by full SHA with a version comment;
            permissions are explicit and read or none; no secrets are referenced.
 
+  [SUITE]  governance/sources.json suites: pins are full SHAs; suite run and release links resolve
+           offline by format and membership against the inventory (no live HTTP).
+  [GOV]    governance/scope.csv (27 rows + 1 held-private ID in scope.md = the 28 plan IDs),
+           governance/rtm-spine.csv (15 RTM keys with actual state), governance/findings-index.json
+           (canonical IDs, aliases, held headline wording). Embargo rules apply to governance CSV/JSON.
+
 Warnings (do not fail the check): a job whose measured_runtime_minutes is null has not been
 measured yet, so only the step-cap rule is enforced for it.
 
@@ -53,6 +59,40 @@ LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 FORBIDDEN_PHRASES = ("reported privately",)
 REPO_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
+EMBARGO_STATUSES = ("embargoed", "held-private", "deferred", "status-conflict")
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+SUITE_KEY_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
+EXPECTED_SCOPE_IDS = (
+    "P7-CHARTER-001", "P7-CHARTER-002", "P7-CHARTER-003", "P7-CHARTER-004", "P7-CHARTER-005",
+    "P7-CHARTER-006", "P7-CHARTER-007",
+    "P7-DEF-001", "P7-DEF-002", "P7-DEF-003", "P7-DEF-004", "P7-DEF-005", "P7-DEF-006",
+    "P7-TEAR-001", "P7-TEAR-002", "P7-TEAR-003", "P7-TEAR-004",
+    "P7-GOV-001", "P7-GOV-002", "P7-GOV-003", "P7-GOV-004", "P7-GOV-005", "P7-GOV-006",
+    "P7-GOV-007", "P7-GOV-008",
+    "P7-RULE-001", "P7-RULE-002", "P7-RULE-003",
+)
+SCOPE_COLUMNS = ["id", "nov8_disposition", "phase1_disposition", "role", "target", "evidence_repo", "evidence_pointer", "note"]
+NOV8_TOTALS = {"KEEP": 19, "ALIAS": 2, "DEFER": 6, "DROP": 1}
+SCOPE_HELD = {"P7-DEF-006": "DEFER"}  # embargoed: ID and status only, so it is not a CSV row
+PHASE1_DISPOSITIONS = ("KEEP", "ALIAS", "DEFER-HELD", "TOMBSTONE")
+RTM_COLUMNS = ["rtm_key", "owning_pack", "planned_p5_cases", "actual_state", "evidence_repo", "evidence_pointer", "note"]
+RTM_KEYS = (
+    "R-CAL-BOOK-RACE", "R-CAL-OVERLAP", "R-CAL-TZ", "R-CAL-DAILY", "R-CAL-CSV",
+    "R-DOC-UPLOAD", "R-DOC-SEAL", "R-DOC-WH", "R-DOC-RL",
+    "R-MED-OVERSELL", "R-MED-STRIPE",
+    "R-TW-LOSTUPD", "R-TW-SANDBOX", "R-TW-RLS", "R-TW-BRUTE",
+)
+P5_PLANNED_RTM = ("R-CAL-DAILY", "R-CAL-CSV", "R-MED-STRIPE", "R-TW-SANDBOX", "R-TW-RLS", "R-TW-BRUTE")
+RTM_STATES = ("confirmed", "suspected", "verified-control", "gated", "not-built", "pointer-only", "no-evidence-located")
+PERMITTED_HEADLINES = {
+    "P5-CAL-TOK-001": "A confirmed concurrency defect in a password-reset token. Detail is held by the owner.",
+    "P5-MED-AUTHZ-001": "an authorization finding on Medusa customer cart routes. Detail held.",
+    "P5-TW-MASS-001": "a mass-assignment finding on Twenty. Detail held.",
+}
+PROOF_STATES = ("confirmed", "suspected", "verified-control", "gated", "not-built", "pointer-only")
+OWN_OWNER = "Jayami123"
+SUITE_RUN_RE = re.compile(r"https://github\.com/Jayami123/([A-Za-z0-9_.-]+)/actions/runs/(\d+)")
+SUITE_RELEASE_RE = re.compile(r"https://github\.com/Jayami123/([A-Za-z0-9_.-]+)/releases/tag/([\w.-]+)")
 PINNED_RUNNER_RE = re.compile(r"^(ubuntu|windows|macos)-\d{2}\.\d{2}$")
 SHA_USES_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[\w./-]+)?@[0-9a-f]{40}$")
 USES_LINE_RE = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)(.*)$")
@@ -213,7 +253,7 @@ def parse_yaml(text: str) -> object:
 
 
 def default_sources() -> dict:
-    return {"repository": "", "runs": [], "releases": [], "jobs": {}}
+    return {"repository": "", "runs": [], "releases": [], "jobs": {}, "suites": {}}
 
 
 def load_sources(root: Path, report: Report) -> dict:
@@ -281,7 +321,37 @@ def load_sources(root: Path, report: Report) -> dict:
             continue
         jobs[name] = job
 
-    return {"repository": repository, "runs": runs, "releases": list(releases), "jobs": jobs}
+    suites = load_suites(data.get("suites", {}), report)
+    return {"repository": repository, "runs": runs, "releases": list(releases), "jobs": jobs, "suites": suites}
+
+
+def load_suites(raw: object, report: Report) -> dict[str, dict]:
+    """Validate the sibling-suite inventory: pins, tags, releases and run IDs."""
+    if not isinstance(raw, dict):
+        report.error("SRC", "suites must be an object keyed by repository name")
+        return {}
+    suites: dict[str, dict] = {}
+    for name, entry in raw.items():
+        where = f"suite {name!r}"
+        if not SUITE_KEY_RE.match(name) or not isinstance(entry, dict):
+            report.error("SRC", f"{where}: needs a repository name and an object")
+            continue
+        if not isinstance(entry.get("main"), str) or not SHA_RE.match(entry["main"]):
+            report.error("SRC", f"{where}: main must be a full 40-character commit SHA")
+        tags = entry.get("tags", {})
+        if not isinstance(tags, dict) or not all(isinstance(k, str) and isinstance(v, str) and SHA_RE.match(v) for k, v in tags.items()):
+            report.error("SRC", f"{where}: tags must map tag names to full commit SHAs")
+            tags = {}
+        releases = entry.get("releases", [])
+        if not isinstance(releases, list) or not all(isinstance(tag, str) for tag in releases):
+            report.error("SRC", f"{where}: releases must be a list of tag names")
+            releases = []
+        runs = entry.get("runs", [])
+        if not isinstance(runs, list) or not all(is_int(run) for run in runs) or len(set(runs)) != len(runs):
+            report.error("SRC", f"{where}: runs must be a list of distinct integer run IDs")
+            runs = []
+        suites[name] = {"tags": tags, "releases": list(releases), "runs": set(runs)}
+    return suites
 
 
 def make_resolver(root: Path, sources: dict):
@@ -301,8 +371,20 @@ def make_resolver(root: Path, sources: dict):
         match = release_re.fullmatch(item)
         if match:
             return None if match.group(1) in releases else f"release {match.group(1)} is not in the releases inventory"
+        match = SUITE_RUN_RE.fullmatch(item)
+        if match and match.group(1) in sources["suites"]:
+            suite = sources["suites"][match.group(1)]
+            if int(match.group(2)) in suite["runs"]:
+                return None
+            return f"run {match.group(2)} is not in the {match.group(1)} runs inventory"
+        match = SUITE_RELEASE_RE.fullmatch(item)
+        if match and match.group(1) in sources["suites"]:
+            suite = sources["suites"][match.group(1)]
+            if match.group(2) in suite["releases"]:
+                return None
+            return f"release {match.group(2)} is not in the {match.group(1)} releases inventory"
         if item.startswith(("http://", "https://")):
-            return "only this repository's run and release links are accepted as evidence links"
+            return "only this repository's or an inventoried sibling suite's run and release links are accepted as evidence"
         match = re.fullmatch(r"ledger:([^#\s]+)#(\S+)", item)
         if match:
             return resolve_ledger(root, match.group(1), match.group(2))
@@ -352,8 +434,8 @@ def load_embargo(root: Path, report: Report) -> list[dict]:
         if not isinstance(entry["id"], str) or not ID_RE.match(entry["id"]):
             report.error("EMB", f"embargo id {entry['id']!r} is not a valid ID")
             continue
-        if entry["status"] != "embargoed":
-            report.error("EMB", f"embargo {entry['id']} has status {entry['status']!r}; Phase 0 allows only 'embargoed'")
+        if entry["status"] not in EMBARGO_STATUSES:
+            report.error("EMB", f"embargo {entry['id']} has status {entry['status']!r}; allowed: {', '.join(EMBARGO_STATUSES)}")
             continue
         if entry["id"] in seen:
             report.error("EMB", f"embargo id {entry['id']} is listed twice")
@@ -599,6 +681,165 @@ def check_workflows(root: Path, report: Report, sources: dict) -> tuple[int, set
     return len(files), declared
 
 
+# --------------------------------------------------------------------------- governance ledgers
+
+
+def _is_held_row(value: str) -> bool:
+    return value in SCOPE_HELD
+
+
+def _suite_or_local(repo: str, sources: dict) -> bool:
+    return repo in ("this-repo", "plan-off-repo") or repo in sources["suites"]
+
+
+def load_findings_index(root: Path, report: Report, entries: list[dict]) -> tuple[set[str], set[str]]:
+    """Return (canonical IDs, alias IDs) from governance/findings-index.json."""
+    path = root / "governance" / "findings-index.json"
+    if not path.is_file():
+        return set(), set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        report.error("GOV", f"governance/findings-index.json is not valid JSON: {exc}")
+        return set(), set()
+    if not isinstance(data, dict) or set(data) != {"schema_version", "note", "canonical"}:
+        report.error("GOV", "findings-index.json may hold only schema_version, note and canonical")
+        return set(), set()
+    canonical = data["canonical"]
+    if not isinstance(canonical, list):
+        report.error("GOV", "findings-index.json: canonical must be a list")
+        return set(), set()
+    ids: set[str] = set()
+    aliases: set[str] = set()
+    for item in canonical:
+        if not isinstance(item, dict):
+            report.error("GOV", f"findings-index.json: each canonical entry is an object: {item!r}")
+            continue
+        ident = item.get("id")
+        if not isinstance(ident, str) or not ID_RE.match(ident):
+            report.error("GOV", f"findings-index.json: invalid id {ident!r}")
+            continue
+        if ident in ids:
+            report.error("GOV", f"findings-index.json: {ident} is listed twice")
+        ids.add(ident)
+        if item.get("proof_state") not in PROOF_STATES:
+            report.error("GOV", f"findings-index.json: {ident} proof_state must be one of {', '.join(PROOF_STATES)}")
+        disclosure = item.get("disclosure_state")
+        if disclosure not in ("public", "headline-only"):
+            report.error("GOV", f"findings-index.json: {ident} disclosure_state must be public or headline-only")
+        if disclosure == "headline-only":
+            if ident not in PERMITTED_HEADLINES or item.get("headline") != PERMITTED_HEADLINES[ident]:
+                report.error("GOV", f"findings-index.json: {ident} headline is not the permitted wording")
+            if "title" in item:
+                report.error("GOV", f"findings-index.json: headline-only {ident} must not carry a title")
+        for alias in item.get("aliases", []):
+            if not isinstance(alias, str) or not ID_RE.match(alias):
+                report.error("GOV", f"findings-index.json: {ident} has an invalid alias {alias!r}")
+            elif alias in aliases or alias == ident:
+                report.error("GOV", f"findings-index.json: alias {alias} is listed twice or equals its canonical ID")
+            aliases.add(alias)
+    for ident in PERMITTED_HEADLINES:
+        if ident not in ids:
+            report.error("GOV", f"findings-index.json: permitted headline item {ident} is missing")
+    if ids & aliases:
+        report.error("GOV", f"findings-index.json: an ID is both canonical and an alias: {sorted(ids & aliases)}")
+    return ids, aliases
+
+
+def check_scope(root: Path, report: Report, resolve, sources: dict, entries: list[dict], canonical: set[str]) -> None:
+    path = root / "governance" / "scope.csv"
+    if not path.is_file():
+        return
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != SCOPE_COLUMNS:
+            report.error("GOV", f"governance/scope.csv: header must be {','.join(SCOPE_COLUMNS)}")
+            return
+        rows = list(reader)
+    ids = [(row["id"] or "").strip() for row in rows]
+    if len(set(ids)) != len(ids):
+        report.error("GOV", "governance/scope.csv: an ID is listed twice")
+    held = {entry["id"] for entry in entries}
+    for ident in ids:
+        if ident not in EXPECTED_SCOPE_IDS:
+            report.error("GOV", f"governance/scope.csv: {ident!r} is not one of the 28 plan IDs")
+    for ident in EXPECTED_SCOPE_IDS:
+        if ident not in ids and not (_is_held_row(ident) and ident in held):
+            report.error("GOV", f"scope ID {ident} is neither in scope.csv nor a held embargo row")
+    counts = {key: 0 for key in NOV8_TOTALS}
+    for row in rows:
+        ident = (row["id"] or "").strip()
+        where = f"governance/scope.csv {ident}"
+        nov8, phase1, role = row["nov8_disposition"], row["phase1_disposition"], row["role"]
+        if nov8 not in NOV8_TOTALS:
+            report.error("GOV", f"{where}: nov8_disposition {nov8!r} is not valid")
+        else:
+            counts[nov8] += 1
+        if role == "alias":
+            if phase1 != "ALIAS" or row["target"] not in canonical:
+                report.error("GOV", f"{where}: an alias needs phase1 ALIAS and a canonical target in findings-index.json")
+        elif role == "tombstone":
+            if phase1 != "TOMBSTONE" or row["target"] != "-":
+                report.error("GOV", f"{where}: a tombstone needs phase1 TOMBSTONE and no target")
+        elif role == "canonical":
+            if phase1 != "KEEP" or row["target"] != "-":
+                report.error("GOV", f"{where}: a canonical row needs phase1 KEEP and no target")
+        else:
+            report.error("GOV", f"{where}: role must be canonical, alias or tombstone")
+        if phase1 not in PHASE1_DISPOSITIONS:
+            report.error("GOV", f"{where}: phase1_disposition {phase1!r} is not valid")
+        if not _suite_or_local(row["evidence_repo"], sources):
+            report.error("GOV", f"{where}: evidence_repo {row['evidence_repo']!r} is not a suite key, this-repo or plan-off-repo")
+        if row["evidence_repo"] == "this-repo" and resolve(row["evidence_pointer"]) is not None:
+            report.error("GOV", f"{where}: local evidence_pointer {row['evidence_pointer']!r} does not resolve")
+        if not row["evidence_pointer"] or not row["note"]:
+            report.error("GOV", f"{where}: evidence_pointer and note are required")
+    expected_csv = {key: NOV8_TOTALS[key] - sum(1 for v in SCOPE_HELD.values() if v == key) for key in NOV8_TOTALS}
+    if counts != expected_csv:
+        report.error("GOV", f"governance/scope.csv: nov8 counts are {counts}; the plan has {expected_csv} in this file plus the held row")
+
+
+def check_rtm(root: Path, report: Report, resolve, sources: dict) -> None:
+    path = root / "governance" / "rtm-spine.csv"
+    if not path.is_file():
+        return
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != RTM_COLUMNS:
+            report.error("GOV", f"governance/rtm-spine.csv: header must be {','.join(RTM_COLUMNS)}")
+            return
+        rows = list(reader)
+    keys = [(row["rtm_key"] or "").strip() for row in rows]
+    if sorted(keys) != sorted(RTM_KEYS):
+        report.error("GOV", "governance/rtm-spine.csv: must hold exactly the 15 RTM keys, once each")
+    for row in rows:
+        key = (row["rtm_key"] or "").strip()
+        where = f"governance/rtm-spine.csv {key}"
+        state = row["actual_state"]
+        if state not in RTM_STATES:
+            report.error("GOV", f"{where}: actual_state {state!r} is not in the vocabulary")
+        if key in P5_PLANNED_RTM and state in ("", "planned"):
+            report.error("GOV", f"{where}: a P5-planned edge needs its actual ledger state, not a plan")
+        if not _suite_or_local(row["evidence_repo"], sources):
+            report.error("GOV", f"{where}: evidence_repo {row['evidence_repo']!r} is not valid")
+        if row["evidence_repo"] == "this-repo" and resolve(row["evidence_pointer"]) is not None:
+            report.error("GOV", f"{where}: local evidence_pointer does not resolve")
+        if not row["note"] or not row["evidence_pointer"]:
+            report.error("GOV", f"{where}: evidence_pointer and note are required")
+
+
+def check_governance_text(root: Path, report: Report, entries: list[dict]) -> None:
+    """Embargoed IDs never appear in governance CSV or JSON, except in the embargo register itself."""
+    base = root / "governance"
+    if not base.is_dir():
+        return
+    for path in sorted([*base.glob("*.csv"), *base.glob("*.json")]):
+        if path.name == "embargo-ids.json":
+            continue
+        rel = path.relative_to(root).as_posix()
+        check_embargo_text(path.read_text(encoding="utf-8-sig"), rel, entries, report, is_csv=True)
+
+
 # --------------------------------------------------------------------------- driver
 
 
@@ -626,6 +867,10 @@ def run_checks(root: Path) -> tuple[Report, dict]:
         check_embargo_text(text, "README.md", entries, report, is_csv=False)
 
     product_count = check_products(root, report, resolve, entries)
+    canonical_ids, _alias_ids = load_findings_index(root, report, entries)
+    check_scope(root, report, resolve, sources, entries, canonical_ids)
+    check_rtm(root, report, resolve, sources)
+    check_governance_text(root, report, entries)
     workflow_count, _declared = check_workflows(root, report, sources)
     stats = {
         "governed_documents": len(documents),

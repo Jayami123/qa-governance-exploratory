@@ -1,0 +1,45 @@
+Decision: Eight recommendations are open for the owner; none blocks a later phase, and the builder continues on each recommendation unless the owner changes it.
+Evidence: governance/scope.csv; governance/rtm-spine.csv; governance/sources.json; governance/sources.json
+Confidence: Medium - the recommendations follow from the ledgers read on 2026-11-29; mappings flagged below are builder inferences that the owner must confirm.
+Scope: P7 governance decisions for Phases 1 to 5 only; nothing here is a product release call, a risk acceptance or an approval.
+Last verified: 2026-11-29 12:15 Asia/Colombo
+
+# Decisions
+
+Every item is recommended and awaiting owner. None is recorded as owner-accepted.
+
+## D-01 P3 pack (recommended, awaiting owner)
+
+The mobile suite (P3) now exists on main with Lane 0. The v2.0 plan excluded P3 until it exists. Recommendation: do not add a sixth pack in this stack. Revisit a P3 pack at P3 closeout. P3 stays excluded from the five packs with this rationale.
+
+## D-02 Five DEFER rows reconciled to KEEP (recommended, awaiting owner)
+
+P7-CHARTER-002, P7-CHARTER-006, P7-DEF-001, P7-DEF-002 and P7-DEF-004 were waiting on P5. P5 closed out, so each was recomputed from the ledger (see governance/scope.md). Recommendation: accept the KEEP dispositions. Each dossier is still open work.
+
+## D-03 Embargo status conflict (recommended, awaiting owner)
+
+One embargoed ID is recorded in the P5 private index as held-private, while the plan lists it with a different status. The register records it as status-conflict (governance/embargo-ids.json). Recommendation: the owner confirms one status for it.
+
+## D-04 Embargo register coverage (recommended, awaiting owner)
+
+The register holds the plan's section 11 IDs and the P5 private-index IDs that the ledger marks held-private. Two further P5 private-index IDs carry the status confirmed-product-bug and are not in the register. Recommendation: the owner decides whether to add them as held-private. Until then P7 does not name them anywhere.
+
+## D-05 RTM mappings to confirm (recommended, awaiting owner)
+
+The RTM keys in governance/rtm-spine.csv were mapped by name to P5 rows. The mappings are builder inferences. Recommendation: the owner confirms R-CAL-DAILY, R-MED-STRIPE and R-TW-BRUTE against the owner's plan. Three keys (R-CAL-OVERLAP, R-MED-OVERSELL, R-TW-LOSTUPD) have no sibling evidence by key and are recorded as no-evidence-located.
+
+## D-06 Advisory label mapping (recorded once, awaiting owner)
+
+The plan labels one P4 advisory with a space, which cannot be a machine ID. The mapping is recorded once, here, as an ID-and-status row, and the same ID is used everywhere else:
+
+| P4-LIBRECHAT-ADVISORY | deferred |
+
+One P5 alias points to a canonical label (a short code, not an ID). It is not added to governance/findings-index.json. Recommendation: the owner names a machine-readable canonical ID for it.
+
+## D-07 Sibling evidence scope (recommended, awaiting owner)
+
+Pins come from anonymous git reads of each sibling's main head and tags on 2026-11-29. GitHub Releases were not inventoried, and sibling Actions runs were not queried through the API. The run IDs in sources.json are the ones cited in the P5 ledger; the integrity check tests their format and membership only.
+
+## D-08 Release tag (owner item)
+
+The Phase 5 release tag is the owner's decision. This stack does not tag or release.

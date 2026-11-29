@@ -35,6 +35,11 @@ class RepositoryTests(unittest.TestCase):
         caps = sum(step["timeout-minutes"] for step in job["steps"])
         self.assertGreaterEqual(job["timeout-minutes"] - caps, ci.MARGIN_MINUTES)
 
+    def test_phase1_ledgers_are_present(self) -> None:
+        for name in ("scope.csv", "scope.md", "rtm-spine.csv", "findings-index.json", "decisions.md", "sources.json", "embargo-ids.json"):
+            matches = list((REPO_ROOT / "governance").glob(name))
+            self.assertTrue(matches, f"governance/{name} must exist after Phase 1")
+
     def test_repository_has_no_package_manifests(self) -> None:
         for name in ("package.json", "requirements.txt", "package-lock.json", "pyproject.toml", ".nvmrc"):
             self.assertFalse((REPO_ROOT / name).exists(), f"{name} must not exist in Phase 0")
