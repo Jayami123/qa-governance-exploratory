@@ -21,7 +21,7 @@ Last verified: 2026-11-29 13:30 Asia/Colombo
 
 - The remaining catalogue (the other l3 ids, and the 62 L4 e2e files) has no rows. Their total is the cited catalogue size above.
 - The OAuth family has no rows in this pass. The embargoed register governs the one OAuth-family ID that is held (governance/embargo-ids.json); nothing of it appears here.
-- P4's "20 pinned known defects" claim is not reproduced (see governance/claim-audit.md).
+- P4's "20 pinned known defects" claim is not reproduced as stated; the re-derived method gives 28 pins and 19 distinct IDs (see governance/claim-audit.md).
 
 ## Rules this pack follows
 
