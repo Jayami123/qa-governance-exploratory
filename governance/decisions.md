@@ -64,6 +64,14 @@ governance/readiness-rule.md states the rule the calls follow. Each call is a re
 
 No exploratory session has been run in this repository, and no session note has been written. Each charter in products/*/charters/ has a runbook in products/*/sessions/ for the owner to run locally on the harness. Desk-review sessions were not written, because no review in this pass met the bar of citing real, already-existing evidence for a whole session. The Phase 4 PR stays a draft until the owner's session notes land. The Phase 4 gate is partial until then.
 
+## D-15 Owner handoffs from the claim audit (recommended, awaiting owner)
+
+governance/claim-audit.md lists correction recommendations for the sibling READMEs, each with the method used at its pin. The handoffs are: the P1 browser-test count (state the exact count and method, 151 `test(` or 184 declarations), the P1 known-defect pins (32, not 30 confirmed runs), the P6 bug count (state the class counts and the basis), the P4 known-defect count (state the method; 20 is not reproduced), the harness intro's out-of-scope line for P4, and the P2 findings count (13 closeout rows, not 14). The P4 job count is not a handoff: 32 is supported. P7 has not edited any sibling repository.
+
+## D-16 Release tag and PDF (owner items)
+
+Suggested tag for this stack's final commit: p7-phase5-governance (name for the owner to accept or change). The tag is not created by this stack. The quality report PDF is not built: the report is a Markdown page, and an A4 PDF needs a rendering step that is not in this repository. The owner may build it from the report with a tool already on the owner's machine.
+
 ## D-08 Release tag (owner item)
 
 The Phase 5 release tag is the owner's decision. This stack does not tag or release.
