@@ -60,6 +60,10 @@ P4 (ai-agent-mcp-eval-suite, v1.0.0 at 8963e13) is now inventoried in governance
 
 governance/readiness-rule.md states the rule the calls follow. Each call is a recommendation, not a release approval. Phase 3 stayed under the split threshold (one PR, not two), so there is no 3a/3b split.
 
+## D-14 Phase 4 sessions are owner-run (recommended, awaiting owner)
+
+No exploratory session has been run in this repository, and no session note has been written. Each charter in products/*/charters/ has a runbook in products/*/sessions/ for the owner to run locally on the harness. Desk-review sessions were not written, because no review in this pass met the bar of citing real, already-existing evidence for a whole session. The Phase 4 PR stays a draft until the owner's session notes land. The Phase 4 gate is partial until then.
+
 ## D-08 Release tag (owner item)
 
 The Phase 5 release tag is the owner's decision. This stack does not tag or release.
