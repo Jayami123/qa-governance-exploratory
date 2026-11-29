@@ -44,6 +44,22 @@ Pins come from anonymous git reads of each sibling's main head and tags on 2026-
 
 policy/test-policy.md states one shared vocabulary and rules, traced to portfolio sources. Recommendation: adopt it as the rule for the five packs. Product packs link to it and do not copy it.
 
+## D-10 Builder-proposed risk IDs and RTM mappings (recommended, awaiting owner)
+
+The packs use one umbrella risk per pack (R-CAL-GENERAL, R-DOC-GENERAL, R-MED-GENERAL, R-TW-GENERAL) for P5 cases that no RTM key seeds. These IDs are builder-proposed and are not in the 15 RTM keys. Recommendation: the owner seeds, renames or retires them. The P5 cases mapped to R-TW-BRUTE (the two rate-limit cases) and to R-CAL-DAILY are builder inferences. The ai-agent-stack pack has no seeded risk and no test row (see D-12).
+
+## D-11 P5 repository-wide scans (recommended, awaiting owner)
+
+The P5 cases under the repository label (P5-SCAN-*) do not belong to any of the five packs. They are not in any pack's tests.csv. Recommendation: the owner assigns them, or records them as a cross-cutting gap in the readiness rule.
+
+## D-12 AI agent stack has no executed evidence (recommended, awaiting owner)
+
+P4 (ai-agent-mcp-eval-suite, v1.0.0) has lanes in its pr.yml, but no P4 run ID is inventoried in P7 and no P4 case is mapped to a case ID. Its tests.csv and risks.csv hold no rows, so by the readiness rule the pack is HOLD. Recommendation: inventory P4 run IDs and map lanes to case IDs (in a later pass), or the owner accepts HOLD as the reading until then.
+
+## D-13 Readiness rule and PR size (recommended, awaiting owner)
+
+governance/readiness-rule.md states the rule the calls follow. Each call is a recommendation, not a release approval. Phase 3 stayed under the split threshold (one PR, not two), so there is no 3a/3b split.
+
 ## D-08 Release tag (owner item)
 
 The Phase 5 release tag is the owner's decision. This stack does not tag or release.

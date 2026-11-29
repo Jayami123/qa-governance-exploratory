@@ -1,0 +1,23 @@
+case_id,subcase_id,risk_id,suite,evidence_ref,implementation_status,outcome,residual_gap
+P5-TW-FUZZ-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-FUZZ-001,execution-evidence,covered,
+P5-TW-GQL-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-GQL-001,execution-evidence,covered,
+P5-TW-GQL-003,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-GQL-003,execution-evidence,covered,
+P5-TW-GQL-004,-,R-TW-GENERAL,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-GQL-005,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-GQL-005,execution-evidence,covered,
+P5-TW-GQL-006,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-GQL-006,execution-evidence,covered,
+P5-TW-HDR-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-INJ-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-INJ-001,execution-evidence,covered,
+P5-TW-MASS-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,,planned,uncovered,a mass-assignment finding on Twenty. Detail held.
+P5-TW-MT-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-MT-001,execution-evidence,covered,
+P5-TW-RBAC-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-RBAC-001,execution-evidence,covered,
+P5-TW-RL-001,-,R-TW-BRUTE,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-RL-001,execution-evidence,covered,
+P5-TW-RL-002,-,R-TW-BRUTE,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-TW-RL-002,execution-evidence,covered,
+P5-TW-RLS-001,-,R-TW-RLS,appsec-devsecops-pipeline,,planned,uncovered,"Planned, not built or not run in P5."
+P5-TW-RLS-002,-,R-TW-RLS,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-RLS-003,-,R-TW-RLS,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-SEC-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-SND-001,-,R-TW-SANDBOX,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-SND-002,-,R-TW-SANDBOX,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-SND-003,-,R-TW-SANDBOX,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-SND-004,-,R-TW-SANDBOX,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-TW-SSRF-001,-,R-TW-GENERAL,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).

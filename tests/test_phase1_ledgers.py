@@ -31,6 +31,7 @@ class RealLedgerCopy(unittest.TestCase):
         shutil.copytree(REPO_ROOT / "governance", self.root / "governance")
         shutil.copytree(REPO_ROOT / ".github", self.root / ".github")
         shutil.copytree(REPO_ROOT / "docs", self.root / "docs")
+        shutil.copytree(REPO_ROOT / "tools", self.root / "tools")
         for name in ("README.md", "AGENTS.md", "CLAUDE.md"):
             (self.root / name).write_text((REPO_ROOT / name).read_text(encoding="utf-8"), encoding="utf-8")
         (self.root / "products").mkdir()

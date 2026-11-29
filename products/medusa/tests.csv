@@ -1,0 +1,13 @@
+case_id,subcase_id,risk_id,suite,evidence_ref,implementation_status,outcome,residual_gap
+P5-MED-AUTHZ-001,-,R-MED-GENERAL,appsec-devsecops-pipeline,,planned,uncovered,an authorization finding on Medusa customer cart routes. Detail held.
+P5-MED-AUTHZ-002,-,R-MED-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-MED-AUTHZ-002,execution-evidence,covered,
+P5-MED-AUTHZ-003,-,R-MED-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-MED-AUTHZ-003,execution-evidence,covered,
+P5-MED-CORS-001,-,R-MED-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-MED-CORS-001,execution-evidence,covered,
+P5-MED-FIELD-001,-,R-MED-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-MED-FIELD-001,execution-evidence,covered,
+P5-MED-FUZZ-001,-,R-MED-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-MED-FUZZ-001,execution-evidence,covered,
+P5-MED-HDR-001,-,R-MED-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-MED-HDR-001,execution-evidence,covered,
+P5-MED-RBAC-001,-,R-MED-GENERAL,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-MED-RL-001,-,R-MED-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-MED-RL-001,execution-evidence,covered,
+P5-MED-WH-001,-,R-MED-STRIPE,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-MED-WH-002,-,R-MED-STRIPE,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P2-MED-WH-001,-,R-MED-STRIPE,api-webhook-db-test-suite,,source-present,uncovered,Pointer only: canonical ID for the P5 signed-event alias; not run or read in P7.
