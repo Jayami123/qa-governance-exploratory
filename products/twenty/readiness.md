@@ -1,6 +1,6 @@
 Decision: CONDITIONAL - a recommendation computed from the Twenty ledgers under the readiness rule; not a release approval and not a recorded risk acceptance.
 Evidence: governance/findings-index.json; products/twenty/tests.csv; governance/rtm-spine.csv
-Confidence: Medium - the rule is mechanical, but the evidence is the P5 snapshot and pointer rows; a pack with no execution evidence gets HOLD by rule, not by judgement.
+Confidence: Medium - the CONDITIONAL call follows from a suspected Medium finding (headline only) and four gated sandbox rows; Twenty has verified execution rows and no High suspected finding.
 Scope: Twenty; pin: P5 closeout c2378805 (Twenty lane); the P6 lost-update case is not classified in P7; the rule is in governance/readiness-rule.md.
 Last verified: 2026-11-29 12:30 Asia/Colombo
 

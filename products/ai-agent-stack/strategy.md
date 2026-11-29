@@ -1,30 +1,29 @@
-Decision: The AI agent stack (P4) pack records what is known about the product's risks and tests from its reconciled ledgers; it makes a readiness recommendation only in readiness.md.
-Evidence: products/ai-agent-stack/risks.csv; products/ai-agent-stack/tests.csv; governance/findings-index.json
-Confidence: High - counts are generated from the CSVs; the pin is recorded from governance/sources.json; what is not run is stated as uncovered.
-Scope: AI agent stack (P4) only; pin: P4 v1.0.0 (8963e13 in ai-agent-mcp-eval-suite); no P4 run is inventoried in P7; the P5 ledger snapshot is governance/inventory/p5-cases.csv; P5 repo-wide scans are not assigned to any pack (see governance/decisions.md, D-11).
-Last verified: 2026-11-29 12:30 Asia/Colombo
+Decision: The AI agent stack pack now records P4's catalogued cases as source-present rows and their risks as builder-proposed; none is covered, because no P4 run outcome was read in P7.
+Evidence: products/ai-agent-stack/tests.csv; products/ai-agent-stack/risks.csv; governance/sources.json
+Confidence: Medium - the case IDs and catalogue sizes come from P4's public files at 8963e13; the risk IDs are builder-proposed and need owner confirmation (governance/decisions.md, D-10).
+Scope: P4 agent-stack suite v1.0.0 (8963e13); catalogue: 164 cases = 102 unique ids in tests/l3/support/l3-cases.json plus 62 files tests/l4/**/*.e2e.ts (cited sources; 164 is the sum, not a P7 count); sample: first two ids per family, OAuth family not sampled; two cited runs inventoried in governance/sources.json.
+Last verified: 2026-11-29 13:30 Asia/Colombo
 
-# AI agent stack (P4): strategy
+# AI agent stack: strategy
 
-## What the pack covers
+## What the pack covers now
 
-- Risks owned by this pack (from the RTM spine): none seeded in the RTM spine.
-- Risk rows: products/ai-agent-stack/risks.csv. Each risk has an impact, a likelihood, a confidence, a mitigation, a residual decision and a review trigger.
-- Test rows: products/ai-agent-stack/tests.csv. Each row carries its outcome, implementation status and, where not covered, a residual gap.
+- Test rows: 16 source-present rows, two per family (sorted by id, OAuth family excluded), drawn from the P4 l3 catalogue. Each row says it is not yet mapped to an execution row.
+- Risk rows: 8 builder-proposed risks (R-AI-*), one per P4 family, with impact, likelihood, confidence and a review trigger. The likelihood cites the family's catalogued count.
+- Cited runs: two P4 run IDs cited by P4's own docs (docs/findings/l1-openclaw-stub-call.md and docs/findings/l3-outline.md). P7 records them and does not claim their outcomes; the docs' own wording is not re-read here.
 
-## Counts (generated)
+## Counts (generated from products/ai-agent-stack/)
 
-- Test rows, all outcomes:
-  - covered: <!-- count: products/ai-agent-stack/tests.csv outcome=covered = 0 -->
-  - partial: <!-- count: products/ai-agent-stack/tests.csv outcome=partial = 0 -->
-  - uncovered: <!-- count: products/ai-agent-stack/tests.csv outcome=uncovered = 0 -->
-  - gated: <!-- count: products/ai-agent-stack/tests.csv outcome=gated = 0 -->
-  - named-skip: <!-- count: products/ai-agent-stack/tests.csv outcome=named-skip = 0 -->
-- Total test rows: <!-- count: products/ai-agent-stack/tests.csv case_id!=none = 0 -->
+- Test rows by outcome: uncovered <!-- count: products/ai-agent-stack/tests.csv outcome=uncovered = 16 --> (none covered, partial, gated or named-skip).
+- Risk rows by confidence: Medium <!-- count: products/ai-agent-stack/risks.csv confidence=Medium = 3 -->, Low <!-- count: products/ai-agent-stack/risks.csv confidence=Low = 5 -->.
+
+## What is not in this pack yet
+
+- The remaining catalogue (the other l3 ids, and the 62 L4 e2e files) has no rows. Their total is the cited catalogue size above.
+- The OAuth family has no rows in this pass. The embargoed register governs the one OAuth-family ID that is held (governance/embargo-ids.json); nothing of it appears here.
+- P4's "20 pinned known defects" claim is not reproduced (see governance/claim-audit.md).
 
 ## Rules this pack follows
 
-- The shared policy is policy/test-policy.md; this pack does not copy it.
-- Aliases are not separate rows. Where a P5 case is an alias, its canonical ID is the row (see governance/findings-index.json).
-- Embargoed items are not named here; the register holds their ID and status.
-- The readiness call is in [readiness.md](readiness.md); the test plan is in [test-plan.md](test-plan.md); the generated matrix is [coverage-matrix.md](coverage-matrix.md).
+- The shared policy is policy/test-policy.md.
+- The readiness call is in [readiness.md](readiness.md); the test plan is in [test-plan.md](test-plan.md); the generated matrix is [coverage-matrix.md](coverage-matrix.md). The formal design is products/ai-agent-stack/formal-design/approval-decision-state.md (it lands with the Phase 4 pull request).

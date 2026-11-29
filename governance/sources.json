@@ -67,7 +67,18 @@
         "v1.0.0": "8963e13c2ca5ea72fbb1f6d18cc4c6830a50a513"
       },
       "releases": [],
-      "runs": []
+      "runs": [
+        44336471743,
+        44704681861
+      ],
+      "run_source": "run IDs cited in the P4 docs: docs/findings/l1-openclaw-stub-call.md (run 44336471743) and docs/findings/l3-outline.md (run 44704681861). Their outcomes are as those docs state; P7 did not read the job logs.",
+      "release_note": "v1.0.0 is an annotated tag peeling to 8963e13. No GitHub Release object was read; releases stays empty.",
+      "catalogue": {
+        "l3_unique_ids": 102,
+        "l4_e2e_files": 62,
+        "total": 164,
+        "source": "tests/l3/support/l3-cases.json (102 unique ids) and tests/l4/**/*.e2e.ts (62 files), at 8963e13"
+      }
     },
     "appsec-devsecops-pipeline": {
       "role": "P5",

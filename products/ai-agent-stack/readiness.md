@@ -1,37 +1,35 @@
-Decision: HOLD - a recommendation computed from the AI agent stack (P4) ledgers under the readiness rule; not a release approval and not a recorded risk acceptance.
-Evidence: products/ai-agent-stack/tests.csv; governance/sources.json
-Confidence: Medium - the rule is mechanical, but the evidence is the P5 snapshot and pointer rows; a pack with no execution evidence gets HOLD by rule, not by judgement.
-Scope: AI agent stack (P4); pin: P4 v1.0.0 (8963e13 in ai-agent-mcp-eval-suite); no P4 run is inventoried in P7; the rule is in governance/readiness-rule.md.
-Last verified: 2026-11-29 12:30 Asia/Colombo
+Decision: HOLD - the pack has no row with execution evidence, because the sampled cases are source-present and no P4 run outcome was read in P7.
+Evidence: products/ai-agent-stack/tests.csv; products/ai-agent-stack/risks.csv; governance/sources.json; governance/readiness-rule.md
+Confidence: Low - HOLD follows from zero execution-evidence rows, not from a failed check; the two cited runs exist, but their logs were not read in P7, so this call should be revisited once they are.
+Scope: P4 v1.0.0 (8963e13); the 16 sampled rows and 8 builder-proposed risks; not a release approval and not a risk acceptance.
+Last verified: 2026-11-29 13:30 Asia/Colombo
 
-# AI agent stack (P4): readiness
+# AI agent stack: readiness
 
 ## Call
 
-**HOLD** (the pack has no row with execution evidence: P4's lanes are source-present, and no P4 run ID or ledger row is inventoried in P7. Insufficient evidence is a valid answer.)
-
-The call follows the rule in [governance/readiness-rule.md](../../governance/readiness-rule.md). It is a recommendation for the owner, not a release approval.
+**HOLD** (no row with execution evidence). Under the rule in [governance/readiness-rule.md](../../governance/readiness-rule.md), rule 1 applies: a pack with no execution-evidence row is HOLD. The pack is not HOLD because it is empty: it now has 16 source-present rows and 8 risks.
 
 ## Counts (generated from products/ai-agent-stack/tests.csv)
 
 - covered: <!-- count: products/ai-agent-stack/tests.csv outcome=covered = 0 -->
 - partial: <!-- count: products/ai-agent-stack/tests.csv outcome=partial = 0 -->
-- uncovered: <!-- count: products/ai-agent-stack/tests.csv outcome=uncovered = 0 -->
+- uncovered: <!-- count: products/ai-agent-stack/tests.csv outcome=uncovered = 16 -->
 - gated: <!-- count: products/ai-agent-stack/tests.csv outcome=gated = 0 -->
 - named-skip: <!-- count: products/ai-agent-stack/tests.csv outcome=named-skip = 0 -->
 
-## Conditions
+## Conditions to move off HOLD
 
-1. P4 run IDs for the pr.yml lanes are inventoried in governance/sources.json, and each lane is mapped to a case ID.
-2. The approval decision state is designed (products/ai-agent-stack/formal-design/, Phase 4) and its uncovered transitions are listed.
-3. An owner-run session covers the approval path on a harness stack.
+1. Read the job log of each cited run (governance/sources.json) and map the catalogue cases it actually ran to rows with the run as evidence.
+2. For any family whose risk has no executed row, the owner records a gap or runs the owner-run approval-path session.
+3. The owner confirms or renames the builder-proposed risk IDs (governance/decisions.md, D-10).
 
 ## Review trigger
 
-A P4 run is inventoried, or the owner seeds the AI risks in the RTM spine.
+A P4 run outcome is read for any sampled case, or a new P4 run is inventoried with a case mapping.
 
 ## Evidence used
 
-- governance/findings-index.json (findings and their proof states)
-- products/ai-agent-stack/tests.csv and products/ai-agent-stack/risks.csv (the rows and residual gaps)
-- governance/rtm-spine.csv (the owning RTM keys and their actual states)
+- products/ai-agent-stack/tests.csv and risks.csv (the rows and their residual gaps)
+- governance/sources.json (the P4 pin, the cited runs and the catalogue sizes)
+- governance/readiness-rule.md (the rule applied)

@@ -1,6 +1,6 @@
 Decision: HOLD - a recommendation computed from the Medusa ledgers under the readiness rule; not a release approval and not a recorded risk acceptance.
 Evidence: governance/findings-index.json; products/medusa/tests.csv; governance/rtm-spine.csv
-Confidence: Medium - the rule is mechanical, but the evidence is the P5 snapshot and pointer rows; a pack with no execution evidence gets HOLD by rule, not by judgement.
+Confidence: Medium - the HOLD follows from a suspected finding rated High in the findings index (headline only, detail held); Medusa has verified execution rows.
 Scope: Medusa; pin: P5 closeout c2378805 (Medusa lane); the canonical P2 signed-event ID is pointer-only in P7; the rule is in governance/readiness-rule.md.
 Last verified: 2026-11-29 12:30 Asia/Colombo
 
