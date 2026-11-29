@@ -12,7 +12,8 @@ Schema
 risks.csv columns, in this order:
     risk_id, risk, context, impact_rationale, likelihood_evidence, confidence,
     mitigation, residual_decision, owner_role, review_trigger
-  * risk_id must match FIX-... in Phase 0 (fixture IDs only).
+  * risk_id must be a valid ID: FIX-... (fixtures only) or a plan ID such as
+    R-CAL-BOOK-RACE or P5-TW-RLS-002 (see valid_id).
   * impact_rationale and likelihood_evidence are anchored prose. A bare score
     such as "3" or "4/5" is rejected: no unexplained 1-5 scores.
   * confidence is High, Medium or Low.
@@ -20,7 +21,7 @@ risks.csv columns, in this order:
 tests.csv columns, in this order:
     case_id, subcase_id, risk_id, suite, evidence_ref,
     implementation_status, outcome, residual_gap
-  * case_id must match FIX-... in Phase 0. subcase_id is required ("-" if there is none).
+  * case_id must be a valid ID (see valid_id). subcase_id is required ("-" if there is none).
   * risk_id must exist in the same product's risks.csv.
   * outcome is one of covered, partial, uncovered, gated, named-skip. Each outcome is
     reported as its own count. No blended percentage is produced anywhere.
@@ -80,7 +81,16 @@ STATUSES = (
 )
 CONFIDENCE = ("High", "Medium", "Low")
 FIX_ID_RE = re.compile(r"^FIX-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
+# Plan IDs: a product or plan prefix, at least one further letter segment, and an
+# optional three-digit sequence (P5-CAL-WH-002, P7-CHARTER-001, R-CAL-BOOK-RACE, PB-DOC-001).
+# A bare numeric prefix is refused, so P1-001 is not a valid ID.
+PLAN_ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)+(?:-\d{3})?$")
 SCORE_RE = re.compile(r"^\s*[1-5]\s*(?:/\s*5)?\s*$")
+
+
+def valid_id(value: str) -> bool:
+    """True for a fixture ID (FIX-...) or a plan ID (see PLAN_ID_RE)."""
+    return bool(FIX_ID_RE.match(value) or PLAN_ID_RE.match(value))
 
 
 def read_csv_rows(path: Path, columns: list[str], shown: str, problems: list[str]) -> list[dict]:
@@ -111,8 +121,8 @@ def validate_risks(rows: list[dict], shown: str, problems: list[str]) -> set[str
     for row in rows:
         where = f"{shown} line {row['_line']}"
         risk_id = row["risk_id"]
-        if not FIX_ID_RE.match(risk_id):
-            problems.append(f"{where}: risk_id {risk_id!r} must match FIX-... in Phase 0")
+        if not valid_id(risk_id):
+            problems.append(f"{where}: risk_id {risk_id!r} is not a valid ID (FIX-... or a plan ID such as P5-CAL-WH-002)")
         elif risk_id in ids:
             problems.append(f"{where}: duplicate risk_id {risk_id}")
         ids.add(risk_id)
@@ -133,8 +143,8 @@ def validate_tests(rows: list[dict], risk_ids: set[str], shown: str, problems: l
     for row in rows:
         where = f"{shown} line {row['_line']}"
         case_id, subcase_id = row["case_id"], row["subcase_id"]
-        if not FIX_ID_RE.match(case_id):
-            problems.append(f"{where}: case_id {case_id!r} must match FIX-... in Phase 0")
+        if not valid_id(case_id):
+            problems.append(f"{where}: case_id {case_id!r} is not a valid ID (FIX-... or a plan ID such as P5-CAL-WH-002)")
         if not subcase_id:
             problems.append(f"{where}: subcase_id is empty (use '-' if there is none)")
         if (case_id, subcase_id) in seen:

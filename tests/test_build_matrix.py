@@ -96,7 +96,17 @@ class SchemaAndCountTests(MatrixTestBase):
     def test_production_style_case_id_is_rejected(self) -> None:
         self.edit("tests.csv", "FIX-001,a,", "P1-001,a,")
         _risks, _tests, problems = bm.load_product(self.product)
-        self.assertTrue(any("case_id 'P1-001' must match FIX-" in p for p in problems))
+        self.assertTrue(any("case_id 'P1-001' is not a valid ID" in p for p in problems))
+
+    def test_plan_style_case_and_risk_ids_are_accepted(self) -> None:
+        self.assertTrue(bm.valid_id("P5-CAL-WH-002"))
+        self.assertTrue(bm.valid_id("P7-CHARTER-001"))
+        self.assertTrue(bm.valid_id("R-CAL-BOOK-RACE"))
+        self.assertTrue(bm.valid_id("P4-LIBRECHAT-ADVISORY"))
+        self.assertTrue(bm.valid_id("PB-DOC-001"))
+        self.assertTrue(bm.valid_id("FIX-001"))
+        self.assertFalse(bm.valid_id("P1-001"))
+        self.assertFalse(bm.valid_id("p5-cal-wh-002"))
 
     def test_unknown_risk_reference_is_rejected(self) -> None:
         self.edit("tests.csv", "FIX-005,a,FIX-R-002", "FIX-005,a,FIX-R-009")
