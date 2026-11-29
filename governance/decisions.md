@@ -66,7 +66,7 @@ No exploratory session has been run in this repository, and no session note has 
 
 ## D-15 Owner handoffs from the claim audit (recommended, awaiting owner)
 
-governance/claim-audit.md lists correction recommendations for the sibling READMEs, each with the method used at its pin. The handoffs are: the P1 browser-test count (state the exact count and method, 151 `test(` or 184 declarations), the P1 known-defect pins (32, not 30 confirmed runs), the P6 bug count (state the class counts and the basis), the P4 known-defect count (state the method; 20 is not reproduced), the harness intro's out-of-scope line for P4, and the P2 findings count (13 closeout rows, not 14). The P4 job count is not a handoff: 32 is supported. P7 has not edited any sibling repository.
+governance/claim-audit.md lists correction recommendations for the sibling READMEs, each with the method used at its pin. The handoffs are: the P1 browser-test count (state the exact count and method, 151 `test(` or 184 declarations), the P1 known-defect pins (32, not 30 confirmed runs), the P6 bug count (state the class counts and the basis), the P4 known-defect count (state 19 distinct IDs and 28 pins, with the method in governance/claim-audit.md), the harness intro's out-of-scope line for P4, and the P2 findings count (supported: 14 matrix rows, 12 proven; cite the table). The P4 job count is not a handoff: 32 is supported. P7 has not edited any sibling repository.
 
 ## D-16 Release tag and PDF (owner items)
 
