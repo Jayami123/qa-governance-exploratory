@@ -1,0 +1,11 @@
+case_id,subcase_id,risk_id,suite,evidence_ref,implementation_status,outcome,residual_gap
+P5-DOC-AUTHZ-001,-,R-DOC-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-DOC-AUTHZ-001,execution-evidence,covered,
+P5-DOC-AUTHZ-002,-,R-DOC-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-DOC-AUTHZ-002,execution-evidence,covered,
+P5-DOC-HDR-001,-,R-DOC-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-DOC-HDR-001,execution-evidence,covered,
+P5-DOC-OIDC-001,-,R-DOC-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-DOC-OIDC-001,execution-evidence,covered,
+P5-DOC-OIDC-002,-,R-DOC-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-DOC-OIDC-002,execution-evidence,covered,
+P5-DOC-RBAC-001,-,R-DOC-GENERAL,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-DOC-SESS-001,-,R-DOC-GENERAL,appsec-devsecops-pipeline,,retired,uncovered,Dropped in P5; no test exists for this case.
+PB-DOC-001,-,R-DOC-UPLOAD,api-webhook-db-test-suite,,source-present,uncovered,Pointer only: canonical upload contract; not run or read in P7.
+P6-DOC-RACE-002,-,R-DOC-SEAL,k6-load-concurrency-suite,,source-present,uncovered,Pointer only: the P5 alias maps here; not run or read in P7.
+P6-DOC-LOAD-009,-,R-DOC-RL,k6-load-concurrency-suite,,source-present,partial,Pointer only: the window-reset edge is uncovered (per the P5 alias doc); not run in P7.

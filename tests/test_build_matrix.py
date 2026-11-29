@@ -104,6 +104,7 @@ class SchemaAndCountTests(MatrixTestBase):
         self.assertTrue(bm.valid_id("R-CAL-BOOK-RACE"))
         self.assertTrue(bm.valid_id("P4-LIBRECHAT-ADVISORY"))
         self.assertTrue(bm.valid_id("PB-DOC-001"))
+        self.assertTrue(bm.valid_id("P5-CAL-2FA-001"))
         self.assertTrue(bm.valid_id("FIX-001"))
         self.assertFalse(bm.valid_id("P1-001"))
         self.assertFalse(bm.valid_id("p5-cal-wh-002"))

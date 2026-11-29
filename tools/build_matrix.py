@@ -81,10 +81,10 @@ STATUSES = (
 )
 CONFIDENCE = ("High", "Medium", "Low")
 FIX_ID_RE = re.compile(r"^FIX-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
-# Plan IDs: a product or plan prefix, at least one further letter segment, and an
-# optional three-digit sequence (P5-CAL-WH-002, P7-CHARTER-001, R-CAL-BOOK-RACE, PB-DOC-001).
-# A bare numeric prefix is refused, so P1-001 is not a valid ID.
-PLAN_ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)+(?:-\d{3})?$")
+# Plan IDs: a prefix, then at least one segment that starts with a letter; later segments may
+# start with a digit (P5-CAL-WH-002, P5-CAL-2FA-001, P7-CHARTER-001, R-CAL-BOOK-RACE, PB-DOC-001).
+# A numeric-only tail is refused, so P1-001 is not a valid ID.
+PLAN_ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$")
 SCORE_RE = re.compile(r"^\s*[1-5]\s*(?:/\s*5)?\s*$")
 
 

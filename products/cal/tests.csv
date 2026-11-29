@@ -1,0 +1,21 @@
+case_id,subcase_id,risk_id,suite,evidence_ref,implementation_status,outcome,residual_gap
+P5-CAL-2FA-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-2FA-001,execution-evidence,covered,
+P5-CAL-AUTHZ-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-AUTHZ-001,execution-evidence,covered,
+P5-CAL-AUTHZ-002,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-AUTHZ-002,execution-evidence,covered,
+P5-CAL-CAP-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,,planned,uncovered,"Planned, not built or not run in P5."
+P5-CAL-CRON-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-CRON-001,execution-evidence,covered,
+P5-CAL-CSV-001,-,R-CAL-CSV,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-CAL-CSV-002,-,R-CAL-CSV,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-CAL-HDR-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-HDR-001,execution-evidence,covered,
+P5-CAL-OAUTH-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-OAUTH-001,execution-evidence,covered,
+P5-CAL-OAUTH-002,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-OAUTH-002,execution-evidence,covered,
+P5-CAL-RED-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-RED-001,execution-evidence,covered,
+P5-CAL-RL-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,,retired,uncovered,Dropped in P5; no test exists for this case.
+P5-CAL-RL-002,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-RL-002,execution-evidence,covered,
+P5-CAL-TEAM-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,,gated,gated,Gated: the check needs a setting this repository does not run (owner-run session).
+P5-CAL-TOK-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,,execution-evidence,partial,A confirmed concurrency defect in a password-reset token. Detail is held by the owner.
+P5-CAL-WH-002,-,R-CAL-DAILY,appsec-devsecops-pipeline,,planned,uncovered,"Planned, not built or not run in P5."
+P5-CAL-WH-003,-,R-CAL-DAILY,appsec-devsecops-pipeline,,planned,uncovered,"Planned, not built or not run in P5."
+P5-CAL-XSS-001,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-XSS-001,execution-evidence,covered,
+P5-CAL-XSS-002,-,R-CAL-GENERAL,appsec-devsecops-pipeline,ledger:governance/inventory/p5-cases.csv#P5-CAL-XSS-002,execution-evidence,covered,
+P2-CAL-DLY-002,-,R-CAL-DAILY,api-webhook-db-test-suite,,source-present,uncovered,Pointer only: the canonical ID for the Cal Daily aliases; the P2 test was not run or read in P7.
