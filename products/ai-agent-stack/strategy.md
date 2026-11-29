@@ -1,6 +1,6 @@
 Decision: The AI agent stack pack now records P4's catalogued cases as source-present rows and their risks as builder-proposed; none is covered, because no P4 run outcome was read in P7.
 Evidence: products/ai-agent-stack/tests.csv; products/ai-agent-stack/risks.csv; governance/sources.json
-Confidence: Medium - the case IDs and catalogue sizes come from P4's public files at 8963e13; the risk IDs are builder-proposed and need owner confirmation (governance/decisions.md, D-10).
+Confidence: Medium - the case IDs and catalogue sizes come from P4's public files at 8963e13, and no P4 run outcome was read in P7, so D-10 is not the only reason; the risk IDs were owner-accepted as written (governance/decisions.md, D-10).
 Scope: P4 agent-stack suite v1.0.0 (8963e13); catalogue: 164 cases = 102 unique ids in tests/l3/support/l3-cases.json plus 62 files tests/l4/**/*.e2e.ts (cited sources; 164 is the sum, not a P7 count); sample: first two ids per family, OAuth family not sampled; two cited runs inventoried in governance/sources.json.
 Last verified: 2026-11-29 13:30 Asia/Colombo
 

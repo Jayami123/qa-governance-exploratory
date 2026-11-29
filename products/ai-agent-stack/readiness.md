@@ -22,7 +22,7 @@ Last verified: 2026-11-29 13:30 Asia/Colombo
 
 1. Read the job log of each cited run (governance/sources.json) and map the catalogue cases it actually ran to rows with the run as evidence.
 2. For any family whose risk has no executed row, the owner records a gap or runs the owner-run approval-path session.
-3. The owner confirms or renames the builder-proposed risk IDs (governance/decisions.md, D-10).
+3. Done (D-10, governance/decisions.md): the owner accepted the builder-proposed risk IDs and mappings as written on 2026-11-29. This accepts the IDs and mappings, not the risks' residual decisions. The call stays HOLD, because no execution outcome exists yet (D-12).
 
 ## Review trigger
 
