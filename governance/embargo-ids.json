@@ -1,4 +1,20 @@
 {
   "schema_version": 1,
-  "entries": []
+  "entries": [
+    {"id": "P2-MED-WH-006", "status": "held-private"},
+    {"id": "P2-TW-BUG-004", "status": "held-private"},
+    {"id": "P4-LIBRECHAT-ADVISORY", "status": "deferred"},
+    {"id": "P4-MCP-OAUTH-002", "status": "deferred"},
+    {"id": "P5-DOC-OIDC-003", "status": "held-private"},
+    {"id": "P5-DOC-PF-001", "status": "held-private"},
+    {"id": "P5-DOC-TOK-002", "status": "held-private"},
+    {"id": "P5-TW-GQL-002", "status": "held-private"},
+    {"id": "P5-TW-TOK-001", "status": "held-private"},
+    {"id": "P6-OBS-DOC-003", "status": "status-conflict"},
+    {"id": "P6-OBS-TW-001", "status": "held-private"},
+    {"id": "P6-TW-RACE-004", "status": "held-private"},
+    {"id": "P7-DEF-006", "status": "held-private"},
+    {"id": "MI-3", "status": "held-private"},
+    {"id": "MI-18", "status": "held-private"}
+  ]
 }

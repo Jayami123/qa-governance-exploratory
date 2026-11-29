@@ -1,0 +1,28 @@
+id,nov8_disposition,phase1_disposition,role,target,evidence_repo,evidence_pointer,note
+P7-CHARTER-001,KEEP,KEEP,canonical,-,playwright-e2e-ci-framework,docs/observations/cal-tz-dst-known-issues.md,Cal TZ/DST residual mission. P1 observation file records the known TZ/DST issues.
+P7-CHARTER-002,DEFER,KEEP,canonical,-,appsec-devsecops-pipeline,docs/findings/ledger.json,"Reconciled from the live P5 ledger: P5-CAL-WH-002/003 exist (cases planned; findings product-bug-suspected). Was DEFER, waiting on P5."
+P7-CHARTER-003,KEEP,KEEP,canonical,-,api-webhook-db-test-suite,tests/contracts/doc/upload.spec.ts,Doc upload charter. P2 corpus is the first input.
+P7-CHARTER-004,ALIAS,ALIAS,alias,P2-DOC-SIG-001,api-webhook-db-test-suite,tests/integration/doc/signature.spec.ts,Aliased to P2-DOC-SIG-001/002/003. No session of its own.
+P7-CHARTER-005,KEEP,KEEP,canonical,-,appsec-devsecops-pipeline,docs/findings/ledger.json,"Medusa business state versus inventory integrity. P5 Medusa rows: WH gated, AUTHZ mixed."
+P7-CHARTER-006,DEFER,KEEP,canonical,-,appsec-devsecops-pipeline,docs/findings/ledger.json,"Reconciled from the live P5 ledger: P5-TW-RLS-001 planned; RLS-002/003 gated. Was DEFER, waiting on P5."
+P7-CHARTER-007,KEEP,KEEP,canonical,-,plan-off-repo,§05 and §11 of the plan,Cal risk mind map is generated from the Phase 3 risks.csv.
+P7-DEF-001,DEFER,KEEP,canonical,-,appsec-devsecops-pipeline,docs/findings/ledger.json,Reconciled from the live P5 ledger: Cal Daily rows P5-CAL-WH-002/003 (suspected). Dossier is Phase 4 work.
+P7-DEF-002,DEFER,KEEP,canonical,-,appsec-devsecops-pipeline,docs/verdicts/cal/CSV-001.md,Reconciled from the live P5 ledger: P5-CAL-CSV-001/002 gated. Dossier is Phase 4 work.
+P7-DEF-003,DROP,TOMBSTONE,tombstone,-,plan-off-repo,§11 (tombstone row),Tombstone only. Never reassign this ID.
+P7-DEF-004,DEFER,KEEP,canonical,-,appsec-devsecops-pipeline,docs/findings/ledger.json,Reconciled from the live P5 ledger: P5-TW-SND-001..004 gated. Dossier is Phase 4 work.
+P7-DEF-005,ALIAS,ALIAS,alias,PB-DOC-001,api-webhook-db-test-suite,tests/contracts/doc/upload.spec.ts,Aliased to canonical PB-DOC-001 in P2.
+P7-TEAR-001,KEEP,KEEP,canonical,-,plan-off-repo,Phase 3 pack: products/cal/strategy.md,Cal teardown.
+P7-TEAR-002,KEEP,KEEP,canonical,-,plan-off-repo,Phase 3 pack: products/documenso/strategy.md,Documenso teardown.
+P7-TEAR-003,KEEP,KEEP,canonical,-,plan-off-repo,Phase 3 pack: products/medusa/strategy.md,Medusa teardown.
+P7-TEAR-004,KEEP,KEEP,canonical,-,plan-off-repo,Phase 3 pack: products/twenty/strategy.md,Twenty teardown.
+P7-GOV-001,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as per-product packs plus thin policy,Strategy.
+P7-GOV-002,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as per-product test-plan.md,Test plan.
+P7-GOV-003,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as the RTM spine (governance/rtm-spine.csv) and pack risks.csv,Requirements traceability.
+P7-GOV-004,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as formal-design files (Phase 4),Cal EP/BVA design.
+P7-GOV-005,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as per-pack readiness.md (Phase 3),Doc and Medusa state design.
+P7-GOV-006,KEEP,KEEP,canonical,-,plan-off-repo,policy/test-policy.md and governance/quality-gates.md (Phase 2),Quality gates.
+P7-GOV-007,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as the defect proof rule (Phase 2),Defect proof rule.
+P7-GOV-008,KEEP,KEEP,canonical,-,plan-off-repo,rca/doc-up-500.md (Phase 4),RCA.
+P7-RULE-001,KEEP,KEEP,canonical,-,plan-off-repo,governance/claim-audit.md (Phase 5),Claim audit.
+P7-RULE-002,KEEP,KEEP,canonical,-,plan-off-repo,defects/ (Phase 2),Defect proof rule.
+P7-RULE-003,KEEP,KEEP,canonical,-,plan-off-repo,governance/decisions.md (P3 exclusion with rationale),v2.0 applies: P4 is in scope; P3 is excluded with rationale.

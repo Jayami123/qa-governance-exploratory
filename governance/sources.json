@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "note": "Phase 0 holds only the schema, the timeout-margin field, the CI job runtime fields and the runs used to measure them. Full pins and the complete run inventory arrive in Phase 1.",
+  "note": "Phase 1 evidence spine. Pins were read from each sibling repository's main head and tag refs on 2026-11-29 (git ls-remote, anonymous read). Tags are peeled to their commit. Suite run IDs are the ones cited in the P5 findings ledger; they are inventory entries checked for format and membership offline, not live HTTP checks. Releases are not inventoried: sibling tags exist, no GitHub Release objects were read.",
   "repository": "Jayami123/qa-governance-exploratory",
   "timezone": "Asia/Colombo",
-  "last_verified": "2026-11-29 11:40 Asia/Colombo",
+  "last_verified": "2026-11-29 12:15 Asia/Colombo",
   "timeout_margin_minutes": 10,
   "jobs": {
     "governance": {
@@ -26,5 +26,70 @@
       "duration_minutes": 1
     }
   ],
-  "releases": []
+  "releases": [],
+  "suites": {
+    "playwright-e2e-ci-framework": {
+      "role": "P1",
+      "main": "3fe2e03b042ad3663c66985d7eb058e3e52e642c",
+      "tags": {},
+      "releases": [],
+      "runs": []
+    },
+    "api-webhook-db-test-suite": {
+      "role": "P2",
+      "main": "dd4a72744721a678c071be11e6793dc9af934463",
+      "tags": {},
+      "releases": [],
+      "runs": []
+    },
+    "mobile-appium-wdio-suite": {
+      "role": "P3",
+      "main": "eaef73d2acbf47d3fdca27955dc005ec6ad7d615",
+      "tags": {},
+      "releases": [],
+      "runs": [],
+      "note": "Exists with Lane 0 on main. Not a P7 product pack in v2.0 (P3 excluded with rationale). See governance/decisions.md."
+    },
+    "ai-agent-mcp-eval-suite": {
+      "role": "P4",
+      "main": "8963e13c2ca5ea72fbb1f6d18cc4c6830a50a513",
+      "tags": {
+        "v1.0.0": "8963e13c2ca5ea72fbb1f6d18cc4c6830a50a513"
+      },
+      "releases": [],
+      "runs": []
+    },
+    "appsec-devsecops-pipeline": {
+      "role": "P5",
+      "main": "c2378805f903d3605bcd1dede06d2340d4ad003d",
+      "tags": {
+        "p5-closeout": "c2378805f903d3605bcd1dede06d2340d4ad003d"
+      },
+      "releases": [],
+      "runs": [42973672650, 42974221754, 42980434504, 42996226683, 43003908792, 43426196801],
+      "run_source": "run IDs cited in docs/findings/ledger.json (evidence.runId and verification.runId)"
+    },
+    "k6-load-concurrency-suite": {
+      "role": "P6",
+      "main": "8dab837e017c715fc14077b7525d5a7ba5b6f5a9",
+      "tags": {
+        "p6-soak-2026-w47": "8dab837e017c715fc14077b7525d5a7ba5b6f5a9",
+        "p6-phase5": "2289e50f7748e4393de8874cb0c9fe6363cea0c0",
+        "p6-phase4c": "a0dc84ac03379239d228dc54702d067ddb447812"
+      },
+      "releases": [],
+      "runs": []
+    },
+    "qa-portfolio-harness": {
+      "role": "harness",
+      "main": "a98504f671021d3b77c38cd901b12ac307d71cc4",
+      "tags": {
+        "v0.6.14": "a98504f671021d3b77c38cd901b12ac307d71cc4",
+        "v0.6.13": "b33edbf5e55c80b5bf6b254bbf450ff3ac6efd17",
+        "v0.6.12": "477a360a5cb853a1ccaad4330a0db7f5fe6e0976"
+      },
+      "releases": [],
+      "runs": []
+    }
+  }
 }

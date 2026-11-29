@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "note": "Canonical IDs and their aliases. Each alias is counted once, under its canonical ID. Headline-only items use only the plan's permitted wording; their detail is held by the owner and is not in this repository. Embargoed IDs are never listed here (see governance/embargo-ids.json).",
+  "canonical": [
+    {
+      "id": "P5-CAL-WH-002",
+      "proof_state": "suspected",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "title": "Replay of a captured valid signed request",
+      "severity": "Medium",
+      "product": "cal",
+      "p5_status": "product-bug-suspected",
+      "aliases": []
+    },
+    {
+      "id": "P5-CAL-WH-003",
+      "proof_state": "suspected",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "title": "Stale timestamp with recomputed signature",
+      "severity": "Low",
+      "product": "cal",
+      "p5_status": "product-bug-suspected",
+      "aliases": []
+    },
+    {
+      "id": "P5-MED-AUTHZ-001",
+      "proof_state": "suspected",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "headline-only",
+      "headline": "an authorization finding on Medusa customer cart routes. Detail held.",
+      "severity": "High",
+      "product": "medusa",
+      "p5_status": "product-bug-suspected",
+      "aliases": []
+    },
+    {
+      "id": "P5-TW-MASS-001",
+      "proof_state": "suspected",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "headline-only",
+      "headline": "a mass-assignment finding on Twenty. Detail held.",
+      "severity": "Medium",
+      "product": "twenty",
+      "p5_status": "product-bug-suspected",
+      "aliases": []
+    },
+    {
+      "id": "P5-CAL-TOK-001",
+      "proof_state": "confirmed",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "headline-only",
+      "headline": "A confirmed concurrency defect in a password-reset token. Detail is held by the owner.",
+      "severity": "Medium",
+      "product": "cal",
+      "p5_status": "confirmed-product-bug",
+      "aliases": []
+    },
+    {
+      "id": "P2-DOC-SIG-001",
+      "proof_state": "pointer-only",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "product": "documenso",
+      "aliases": [
+        "P7-CHARTER-004"
+      ]
+    },
+    {
+      "id": "PB-DOC-001",
+      "proof_state": "pointer-only",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "product": "documenso",
+      "aliases": [
+        "P7-DEF-005"
+      ]
+    },
+    {
+      "id": "P2-CAL-DLY-002",
+      "proof_state": "pointer-only",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "product": "cal",
+      "aliases": [
+        "P5-CAL-WH-001",
+        "P5-CAL-WH-004"
+      ]
+    },
+    {
+      "id": "P2-MED-WH-001",
+      "proof_state": "pointer-only",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "product": "medusa",
+      "aliases": [
+        "P5-MED-WH-003"
+      ]
+    },
+    {
+      "id": "P6-DOC-RACE-002",
+      "proof_state": "pointer-only",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "product": "documenso",
+      "aliases": [
+        "P5-DOC-TOK-001"
+      ]
+    },
+    {
+      "id": "P6-DOC-LOAD-009",
+      "proof_state": "pointer-only",
+      "upstream_state": "not-recorded",
+      "disclosure_state": "public",
+      "product": "documenso",
+      "aliases": [
+        "P5-DOC-RL-001",
+        "P5-DOC-RL-002",
+        "P5-DOC-RL-003"
+      ]
+    }
+  ]
+}
