@@ -1,6 +1,6 @@
 Decision: HOLD - a recommendation computed from the Cal ledgers under the readiness rule; not a release approval and not a recorded risk acceptance.
 Evidence: governance/findings-index.json; products/cal/tests.csv; governance/inventory/p5-cases.csv
-Confidence: Medium - the rule is mechanical, but the evidence is the P5 snapshot and pointer rows; a pack with no execution evidence gets HOLD by rule, not by judgement.
+Confidence: Medium - the HOLD follows from a confirmed finding in the findings index (a rule match on the ledger), not from missing evidence; Cal has verified execution rows, and the gated CSV rows are not run in P7.
 Scope: Cal; pin: P5 closeout c2378805 (Cal lane in appsec-devsecops-pipeline); Cal's own product pin is not recorded in P7; the rule is in governance/readiness-rule.md.
 Last verified: 2026-11-29 12:30 Asia/Colombo
 

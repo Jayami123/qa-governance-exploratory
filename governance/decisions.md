@@ -46,15 +46,15 @@ policy/test-policy.md states one shared vocabulary and rules, traced to portfoli
 
 ## D-10 Builder-proposed risk IDs and RTM mappings (recommended, awaiting owner)
 
-The packs use one umbrella risk per pack (R-CAL-GENERAL, R-DOC-GENERAL, R-MED-GENERAL, R-TW-GENERAL) for P5 cases that no RTM key seeds. These IDs are builder-proposed and are not in the 15 RTM keys. Recommendation: the owner seeds, renames or retires them. The P5 cases mapped to R-TW-BRUTE (the two rate-limit cases) and to R-CAL-DAILY are builder inferences. The ai-agent-stack pack has no seeded risk and no test row (see D-12).
+The packs use one umbrella risk per pack (R-CAL-GENERAL, R-DOC-GENERAL, R-MED-GENERAL, R-TW-GENERAL) for P5 cases that no RTM key seeds. These IDs are builder-proposed and are not in the 15 RTM keys. Recommendation: the owner seeds, renames or retires them. The P5 cases mapped to R-TW-BRUTE (the two rate-limit cases) and to R-CAL-DAILY are builder inferences. The ai-agent-stack pack's eight risks (R-AI-*, one per P4 family) are also builder-proposed; the owner seeds or renames them.
 
 ## D-11 P5 repository-wide scans (recommended, awaiting owner)
 
 The P5 cases under the repository label (P5-SCAN-*) do not belong to any of the five packs. They are not in any pack's tests.csv. Recommendation: the owner assigns them, or records them as a cross-cutting gap in the readiness rule.
 
-## D-12 AI agent stack has no executed evidence (recommended, awaiting owner)
+## D-12 AI agent stack: source-present rows, still HOLD (recommended, awaiting owner)
 
-P4 (ai-agent-mcp-eval-suite, v1.0.0) has lanes in its pr.yml, but no P4 run ID is inventoried in P7 and no P4 case is mapped to a case ID. Its tests.csv and risks.csv hold no rows, so by the readiness rule the pack is HOLD. Recommendation: inventory P4 run IDs and map lanes to case IDs (in a later pass), or the owner accepts HOLD as the reading until then.
+P4 (ai-agent-mcp-eval-suite, v1.0.0 at 8963e13) is now inventoried in governance/sources.json: its catalogue sizes are cited (102 unique l3 ids, 62 L4 e2e files) and its two cited run IDs are recorded. products/ai-agent-stack/ holds 16 source-present test rows (two per family, OAuth family excluded) and 8 builder-proposed risks. No row has an execution outcome, because no P4 run outcome was read in P7. By the readiness rule the pack stays HOLD. Recommendation: read the two cited run logs and map the cases they ran, then re-run the readiness call.
 
 ## D-13 Readiness rule and PR size (recommended, awaiting owner)
 

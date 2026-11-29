@@ -1,6 +1,6 @@
 Decision: CONDITIONAL - a recommendation computed from the Documenso ledgers under the readiness rule; not a release approval and not a recorded risk acceptance.
 Evidence: governance/findings-index.json; products/documenso/tests.csv; governance/rtm-spine.csv
-Confidence: Medium - the rule is mechanical, but the evidence is the P5 snapshot and pointer rows; a pack with no execution evidence gets HOLD by rule, not by judgement.
+Confidence: Medium - the CONDITIONAL call follows from open gated and pointer-only rows; Documenso has verified execution rows and no confirmed or suspected finding in the index.
 Scope: Documenso; pin: P5 closeout c2378805 (Documenso lane); P2 and P6 canonical IDs are pointer-only in P7; the rule is in governance/readiness-rule.md.
 Last verified: 2026-11-29 12:30 Asia/Colombo
 
