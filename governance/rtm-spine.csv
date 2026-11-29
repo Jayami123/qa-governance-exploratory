@@ -2,7 +2,7 @@ rtm_key,owning_pack,planned_p5_cases,actual_state,evidence_repo,evidence_pointer
 R-CAL-BOOK-RACE,cal,-,pointer-only,k6-load-concurrency-suite,src/ci/race-table.ts,Name match only (CAL-RACE in the k6 race table). Not classified in Phase 1.
 R-CAL-OVERLAP,cal,-,no-evidence-located,plan-off-repo,plan-off-repo,No sibling file found by this key. Owner to confirm the mapping.
 R-CAL-TZ,cal,-,pointer-only,playwright-e2e-ci-framework,tests/cal/tz-i18n/tz.spec.ts,Test and observation file exist (docs/observations/cal-tz-dst-known-issues.md). Not classified in Phase 1.
-R-CAL-DAILY,cal,P5-CAL-WH-002; P5-CAL-WH-003,suspected,appsec-devsecops-pipeline,docs/findings/ledger.json,"Findings product-bug-suspected (Medium, Low); the cases are planned. Mapping of Daily to these rows is owner-confirmable."
+R-CAL-DAILY,cal,P5-CAL-WH-002; P5-CAL-WH-003,suspected,appsec-devsecops-pipeline,docs/findings/ledger.json,"Findings product-bug-suspected (Medium, Low); the cases are planned. The owner accepted this mapping (D-10)."
 R-CAL-CSV,cal,P5-CAL-CSV-001; P5-CAL-CSV-002,gated,appsec-devsecops-pipeline,docs/findings/ledger.json,Both cases gated.
 R-DOC-UPLOAD,documenso,-,pointer-only,api-webhook-db-test-suite,tests/contracts/doc/upload.spec.ts,Canonical PB-DOC-001 location. Not classified in Phase 1.
 R-DOC-SEAL,documenso,P5-DOC-TOK-001 (alias of P6-DOC-RACE-002),pointer-only,k6-load-concurrency-suite,tests/documenso/races/doc-race-002-double-submit.spec.ts,P5 alias states the race is supported. Phase 3 classifies.
@@ -13,4 +13,4 @@ R-MED-STRIPE,medusa,P5-MED-WH-001; P5-MED-WH-002,gated,appsec-devsecops-pipeline
 R-TW-LOSTUPD,twenty,-,no-evidence-located,plan-off-repo,plan-off-repo,No sibling file found by this key. Owner to confirm the mapping.
 R-TW-SANDBOX,twenty,P5-TW-SND-001..004,gated,appsec-devsecops-pipeline,docs/findings/ledger.json,All four cases gated.
 R-TW-RLS,twenty,"P5-TW-RLS-001 (planned); P5-TW-RLS-002, P5-TW-RLS-003 (gated)",gated,appsec-devsecops-pipeline,docs/findings/ledger.json,Mixed: 001 is planned (not built); 002 and 003 are gated.
-R-TW-BRUTE,twenty,P5-TW-RL-001; P5-TW-RL-002,verified-control,appsec-devsecops-pipeline,docs/findings/ledger.json,Both rate-limit cases verified. Owner to confirm that brute force maps to these rows.
+R-TW-BRUTE,twenty,P5-TW-RL-001; P5-TW-RL-002,verified-control,appsec-devsecops-pipeline,docs/findings/ledger.json,Both rate-limit cases verified. Owner accepted that brute force maps to these rows (D-10).

@@ -1,12 +1,12 @@
-Decision: Eight recommendations are open for the owner; none blocks a later phase, and the builder continues on each recommendation unless the owner changes it.
+Decision: The recommendations below stay open for the owner, except D-10, which the owner accepted as written on 2026-11-29; none blocks a later phase, and the builder continues on each open recommendation unless the owner changes it.
 Evidence: governance/scope.csv; governance/rtm-spine.csv; governance/sources.json; governance/sources.json
 Confidence: Medium - the recommendations follow from the ledgers read on 2026-11-29; mappings flagged below are builder inferences that the owner must confirm.
 Scope: P7 governance decisions for Phases 1 to 5 only; nothing here is a product release call, a risk acceptance or an approval.
-Last verified: 2026-11-29 12:15 Asia/Colombo
+Last verified: 2026-11-29 14:13 Asia/Colombo
 
 # Decisions
 
-Every item is recommended and awaiting owner. None is recorded as owner-accepted.
+Every item except D-10 is recommended and awaiting owner. D-10 is recorded as owner-accepted; no other item is.
 
 ## D-01 P3 pack (recommended, awaiting owner)
 
@@ -44,9 +44,9 @@ Pins come from anonymous git reads of each sibling's main head and tags on 2026-
 
 policy/test-policy.md states one shared vocabulary and rules, traced to portfolio sources. Recommendation: adopt it as the rule for the five packs. Product packs link to it and do not copy it.
 
-## D-10 Builder-proposed risk IDs and RTM mappings (recommended, awaiting owner)
+## D-10 Builder-proposed risk IDs and RTM mappings (owner-accepted 2026-11-29)
 
-The packs use one umbrella risk per pack (R-CAL-GENERAL, R-DOC-GENERAL, R-MED-GENERAL, R-TW-GENERAL) for P5 cases that no RTM key seeds. These IDs are builder-proposed and are not in the 15 RTM keys. Recommendation: the owner seeds, renames or retires them. The P5 cases mapped to R-TW-BRUTE (the two rate-limit cases) and to R-CAL-DAILY are builder inferences. The ai-agent-stack pack's eight risks (R-AI-*, one per P4 family) are also builder-proposed; the owner seeds or renames them.
+The packs use one umbrella risk per pack (R-CAL-GENERAL, R-DOC-GENERAL, R-MED-GENERAL, R-TW-GENERAL) for P5 cases that no RTM key seeds. These IDs are builder-proposed and are not in the 15 RTM keys. Recommendation: the owner seeds, renames or retires them. The P5 cases mapped to R-TW-BRUTE (the two rate-limit cases) and to R-CAL-DAILY are builder inferences. The ai-agent-stack pack's eight risks (R-AI-*, one per P4 family) are also builder-proposed; the owner seeds or renames them. The owner accepted the IDs and mappings above as written on 2026-11-29; no renames. This accepts the IDs and mappings only; each risk's residual decision stays as recorded in its pack.
 
 ## D-11 P5 repository-wide scans (recommended, awaiting owner)
 
