@@ -19,9 +19,9 @@ P7-GOV-001,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as per-product packs plu
 P7-GOV-002,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as per-product test-plan.md,Test plan.
 P7-GOV-003,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as the RTM spine (governance/rtm-spine.csv) and pack risks.csv,Requirements traceability.
 P7-GOV-004,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as formal-design files (Phase 4),Cal EP/BVA design.
-P7-GOV-005,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as per-pack readiness.md (Phase 3),Doc and Medusa state design.
-P7-GOV-006,KEEP,KEEP,canonical,-,plan-off-repo,policy/test-policy.md and governance/quality-gates.md (Phase 2),Quality gates.
-P7-GOV-007,KEEP,KEEP,canonical,-,plan-off-repo,Reframed as the defect proof rule (Phase 2),Defect proof rule.
+P7-GOV-005,KEEP,KEEP,canonical,-,plan-off-repo,products/documenso/formal-design/state-envelope.md (Phase 4; checked when that branch lands),Documenso envelope state design.
+P7-GOV-006,KEEP,KEEP,canonical,-,plan-off-repo,products/medusa/formal-design/state-order.md (Phase 4; checked when that branch lands),Medusa order state design.
+P7-GOV-007,KEEP,KEEP,canonical,-,plan-off-repo,governance/quality-gates.md (Phase 2; checked when that branch lands),Quality gates.
 P7-GOV-008,KEEP,KEEP,canonical,-,plan-off-repo,rca/doc-up-500.md (Phase 4),RCA.
 P7-RULE-001,KEEP,KEEP,canonical,-,plan-off-repo,governance/claim-audit.md (Phase 5),Claim audit.
 P7-RULE-002,KEEP,KEEP,canonical,-,plan-off-repo,defects/ (Phase 2),Defect proof rule.
