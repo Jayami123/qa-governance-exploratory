@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "note": "Phase 0 holds only the schema, the timeout-margin field and the CI job runtime fields. Full pins and the run inventory arrive in Phase 1. measured_runtime_minutes stays null until the first green run of the job is read from Actions; it is never guessed.",
+  "repository": "Jayami123/qa-governance-exploratory",
+  "timezone": "Asia/Colombo",
+  "last_verified": "2026-11-29 11:39 Asia/Colombo",
+  "timeout_margin_minutes": 10,
+  "jobs": {
+    "governance": {
+      "workflow": ".github/workflows/governance.yml",
+      "job": "governance",
+      "measured_runtime_minutes": null
+    }
+  },
+  "runs": [],
+  "releases": []
+}
