@@ -1,7 +1,7 @@
 Decision: The owner runs this session locally with the harness; the runbook says how, and P7 does not start any product.
 Evidence: products/documenso/charters/charter-doc-upload-500.md; sessions/TEMPLATE.md; governance/sources.json
 Confidence: High - the runbook gives setup steps that point at the harness documentation rather than copying commands P7 has not run.
-Scope: documenso owner-run session; harness path D:\Jayami\Portfolio\qa-portfolio-harness; pin harness v0.6.14 (tag); Documenso product version: record at the session; time box at most 90 minutes.
+Scope: documenso owner-run session; harness path the maintainer's local qa-portfolio-harness checkout; pin harness v0.6.14 (tag); Documenso product version: record at the session; time box at most 90 minutes.
 Last verified: 2026-11-29 12:55 Asia/Colombo
 
 # Runbook: Documenso: upload errors answer 500 (PB-DOC-001)
@@ -24,7 +24,7 @@ At most 90 minutes. Record the actual time, even if shorter.
 
 ## Setup
 
-1. Work in the local harness checkout: D:\Jayami\Portfolio\qa-portfolio-harness. Check out the tag v0.6.14 first.
+1. Work in the maintainer's local qa-portfolio-harness checkout. Check out the tag v0.6.14 first.
 2. Follow the harness README to start only the stack this charter needs. Do not start other products.
 3. The Documenso stack is started by the harness on the maintainer's machine; P7 does not start it.
 4. Confirm the product is reachable and the pin matches before the first observation; if it does not, the session is INVALID (see policy/test-policy.md).
