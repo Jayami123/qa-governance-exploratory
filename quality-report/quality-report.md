@@ -2,7 +2,7 @@ Decision: The portfolio's release-call strip reads HOLD for Cal, Medusa and the 
 Evidence: governance/readiness-rule.md; products/cal/readiness.md; governance/findings-index.json; governance/inventory/p5-cases.csv
 Confidence: Medium - the calls follow mechanically from the ledgers; most gated rows have not been run in P7, and the AI pack's rows are source-present, with no P4 run outcome read.
 Scope: five packs at the pins in governance/sources.json (P5 c2378805, P4 8963e13, P6 8dab837), and the P3 mobile suite at p3-closeout (4f04420) as a sibling suite that is not a pack; no product was started and no run outcome is claimed in P7.
-Last verified: 2026-12-10 08:36 Asia/Colombo
+Last verified: 2026-12-10 08:49 Asia/Colombo
 
 # Quality report
 
@@ -40,7 +40,7 @@ The AI agent stack's 16 uncovered rows are source-present cases from P4's catalo
 
 - P5 public cases in the snapshot: <!-- count: governance/inventory/p5-cases.csv ledger_status=verified = 36 --> 36 verified, <!-- count: governance/inventory/p5-cases.csv ledger_status=gated = 17 --> 17 gated, <!-- count: governance/inventory/p5-cases.csv ledger_status=planned = 8 --> 8 planned ([inventory](../governance/inventory.md)).
 - P3 mobile suite (a sibling suite, not a pack; no call, no pill) in the snapshot: <!-- count: governance/inventory/p3-cases.csv ledger_status=green = 57 --> 57 green, <!-- count: governance/inventory/p3-cases.csv ledger_status=green-limit = 10 --> 10 green with a stated limit, <!-- count: governance/inventory/p3-cases.csv ledger_status=expected-failure = 13 --> 13 expected failures of labelled bugs or findings ([inventory](../governance/inventory.md)).
-- P3 non-green rows: <!-- count: governance/inventory/p3-cases.csv ledger_status=partial = 6 --> 6 partial, <!-- count: governance/inventory/p3-cases.csv ledger_status=named-skip = 1 --> 1 named skip, <!-- count: governance/inventory/p3-cases.csv ledger_status=blocked = 1 --> 1 blocked. P3's closeout counts the expected failures and the limited greens as passes; P7's policy does not ([mobile risk notes](../governance/mobile-risk-notes.md)).
+- P3 non-green rows: <!-- count: governance/inventory/p3-cases.csv ledger_status=partial = 6 --> 6 partial, <!-- count: governance/inventory/p3-cases.csv ledger_status=named-skip = 1 --> 1 named skip, <!-- count: governance/inventory/p3-cases.csv ledger_status=blocked = 1 --> 1 blocked. P3's own pass count includes the expected failures and is P3's claim only; P7 reports them as known defects, a visible non-pass (D-17) ([mobile risk notes](../governance/mobile-risk-notes.md)).
 - Findings in the index: five P5 findings (one confirmed, four suspected), three of them headline-only ([findings index](../governance/findings-index.json)).
 - Plan IDs carried: 27 CSV rows plus one held row ([scope](../governance/scope.md)).
 - Sibling claims audited: the seven READMEs ([claim audit](../governance/claim-audit.md)).
