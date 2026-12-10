@@ -1,12 +1,12 @@
-Decision: The recommendations below stay open for the owner, except D-10, which the owner accepted as written on 2026-11-29; none blocks a later phase, and the builder continues on each open recommendation unless the owner changes it.
+Decision: The recommendations below stay open for the owner, except D-10, which the owner accepted as written on 2026-11-29, and D-17, whose rulings R1 to R6 the owner accepted on 2026-12-10; none blocks a later phase, and the builder continues on each open recommendation unless the owner changes it.
 Evidence: governance/scope.csv; governance/sources.json; governance/claim-audit.md
 Confidence: Medium - the recommendations follow from the ledgers read on 2026-11-29; mappings flagged below are builder inferences that the owner must confirm.
 Scope: P7 governance decisions for Phases 1 to 5 and the P3 follow-up (D-17) only; nothing here is a product release call, a risk acceptance or an approval.
-Last verified: 2026-12-10 08:36 Asia/Colombo
+Last verified: 2026-12-10 08:49 Asia/Colombo
 
 # Decisions
 
-Every item except D-10 is recommended and awaiting owner. D-10 is recorded as owner-accepted; no other item is.
+Every item except D-10 and D-17 is recommended and awaiting owner. D-10 and D-17 are recorded as owner-accepted; no other item is.
 
 ## D-01 P3 pack (recommended, awaiting owner)
 
@@ -72,25 +72,26 @@ governance/claim-audit.md lists correction recommendations for the sibling READM
 
 Suggested tag for this stack's final commit: p7-phase5-governance (name for the owner to accept or change). The tag is not created by this stack. The quality report PDF is not built: the report is a Markdown page, and an A4 PDF needs a rendering step that is not in this repository. The owner may build it from the report with a tool already on the owner's machine.
 
-## D-17 P3 mobile suite (recommended, awaiting owner)
+## D-17 P3 mobile suite (owner-accepted 2026-12-10)
 
-Nothing in this item is owner-accepted. P3 (mobile-appium-wdio-suite) closed out on 2026-12-09 and is pinned at 4f04420, the same commit as its tag `p3-closeout`.
+P3 (mobile-appium-wdio-suite) closed out on 2026-12-09 and is pinned at 4f04420, the same commit as its tag `p3-closeout`. The owner accepted rulings R1 to R6 below on 2026-12-10. The builder recommendation (a) is unchanged and stays a recommendation: keep P3 as a sibling suite with a pin and run inventory (governance/sources.json), a status-and-run-ID snapshot (governance/inventory/p3-cases.csv), audit rows (governance/claim-audit.md), a gates row (governance/quality-gates.md), mobile clauses (policy/test-policy.md) and risk notes (governance/mobile-risk-notes.md); no sixth pack now, and a later P3 pack would need a new decision and a readiness-rule change. The R-MOB- risk IDs are builder-proposed and are not covered by these rulings.
 
-**(a) Pattern.** This follow-up is the revisit that D-01 asked for. Recommendation: keep P3 as a sibling suite, with a pin and a run-ID inventory in governance/sources.json, a status-and-run-ID snapshot (governance/inventory/p3-cases.csv), audit rows in governance/claim-audit.md, a row in governance/quality-gates.md, mobile clauses in policy/test-policy.md and the risk notes in governance/mobile-risk-notes.md. Do not add a sixth pack now: a pack means execution-evidence rows, a generated matrix, a readiness call and a sixth pill, and the readiness rule is written for five packs. If the maintainer wants a P3 pack later, that is a new decision here, and it also needs a readiness-rule change. The R-MOB- risk IDs are builder-proposed; the owner seeds, renames or retires them.
+**R1 Run counting.** P7 keeps P3's per-lane counting rules as P3 wrote them and states each rule next to its lane: whole-run owner re-runs for OpenTodo and Artefact lanes 1 and 2 and Bitwarden lanes 1 and 2; counted runs of the final spec logic for lane 3 and lane 4 cases. No single rule is imposed.
 
-**(b) Status mapping.** P3's six result words are kept as they are in the snapshot. The mapping into P7's outcome words is an owner decision. The builder's proposal, not a decision: green maps to covered; green with a stated limit to partial; expected failure to a known-defect non-pass counted on its own; PARTIAL to partial; named skip to named-skip; blocked to gated. P3's "80 of 88 pass" counts the expected failures and the limited greens; the policy in policy/test-policy.md counts a known defect as a non-pass. No blended pass figure is given anywhere.
+**R2 Finding IDs.** P7 quotes P3 IDs exactly as written, in both formats (`P3-OT-BUG-2` and `P3-OT-BUG-003`). P7 makes no alias. Making the IDs consistent is a P3 follow-up.
 
-**(c) Questions for the owner from P3's evidence.** Each is a question with its facts, not a ruling. P3's closeout rules on none of them.
+**R3 Touch targets.** For all three apps, below 24 dp is a bug and 24 to 48 dp is an OBSERVATION. The label of `P3-AF-BUG-003` stands only if a measured target is below 24 dp; otherwise it is to be relabelled in P3 (P3 follow-up). P3's Artefact and Bitwarden A11Y rows still assert 48 dp, pending that follow-up. The clause is in policy/test-policy.md.
 
-1. Run counting differs by lane: whole-run owner re-runs for lanes 0 to 2, counted runs of the final spec logic for lanes 3 and 4, with counted runs that differ case by case. Should P7 state one rule or keep two?
-2. Finding IDs are written in two formats (`P3-OT-BUG-2`, `P3-OT-OBS-1`, `P3-OT-BUG-1` against `P3-OT-BUG-003`). P7 treats an ID as an opaque string and does not rename or alias. Should P3 normalise them, and should P7 alias?
-3. `P3-AF-BUG-003` is labelled "PRODUCT BUG, accepted by the owner (6 Dec 2026)" and was written when the gate was 48 dp; P3's later OpenTodo rule logs 24 to 48 dp as an OBSERVATION, the Artefact and Bitwarden A11Y rows still assert 48 dp, and the file also covers unnamed controls. Which part does the label stand on, and which threshold applies to all three apps?
-4. The status mapping in (b).
-5. Disclosure: none of the P3 findings is reported upstream as P3 states it. Which, if any, should be held in the embargo register instead of being listed by ID and label? P7 has not added any.
-6. Three P3 statements disagree or predate the closeout: a PR run reported by the owner after the closeout (run 48339131829, two jobs red at emulator start) is in no P3 committed file; the closeout text says "Main at 508392e" while the tag is on 4f04420; the crash rate of `P3-AF-STATE-001` is counted two ways in P3's own files, which P3 says are not reconciled. P7 cites each as stated.
-7. P7's harness pin is stale (a98504f, `v0.6.14`; P3 consumes `v0.6.17`). Should it be refreshed? That is a separate change, because it moves the harness entry only.
-8. P3's own open items that P7 cannot close: findings not filed upstream; the PARTIAL oracles; the blocked encrypted OpenTodo variants; the stale statements in P3 evidence files noted in its backlog; the OpenTodo readiness preflight.
-9. Not proven by P7 in this pass: run conclusions and attempts were not re-checked (no API read of P3 was available), and so the main run at 4f04420 and the five owner re-runs are not re-read; "official, unmodified APKs" and "not reported upstream" are P3's statements. Also, the file-level `last_verified` in governance/sources.json was left unchanged on purpose, because the generated matrices under `products/` copy it and this change touches no `products/` file; the owner may want it updated in a change that regenerates them.
+**R4 Status mapping.** P7 reports P3 as: pass (green plus green with a stated limit), known defects (expected failure, a visible non-pass), partial, named skip and blocked. The counts are the generated markers in governance/inventory.md, README.md and the quality report: <!-- count: governance/inventory/p3-cases.csv ledger_status=green = 57 --> 57 green and <!-- count: governance/inventory/p3-cases.csv ledger_status=green-limit = 10 --> 10 green with a stated limit; <!-- count: governance/inventory/p3-cases.csv ledger_status=expected-failure = 13 --> 13 known defects; <!-- count: governance/inventory/p3-cases.csv ledger_status=partial = 6 --> 6 partial; <!-- count: governance/inventory/p3-cases.csv ledger_status=named-skip = 1 --> 1 named skip; <!-- count: governance/inventory/p3-cases.csv ledger_status=blocked = 1 --> 1 blocked. A pass total cannot be carried by a count marker, so only the split is stated. P3's own "80 of 88 pass" is quoted as P3's claim only.
+
+**R5 Disclosure.** P3 findings are listed by ID, label and upstream status only, with no mechanism. No P3 ID is moved into the embargo register, because the files are already public in P3. Open item: disclosure decision for P3-BW-LEAK-002 / P3-BW-BUG-004 pending owner.
+
+**R6 Items left open.** Not fixed here:
+
+1. Three P3 statements disagree or predate the closeout: a PR run reported by the owner after the closeout (run 48339131829, two jobs red at emulator start) is in no P3 committed file; the closeout text says "Main at 508392e" while the tag is on 4f04420; the crash rate of `P3-AF-STATE-001` is counted two ways in P3's own files, which P3 says are not reconciled. P7 cites each as stated.
+2. P7's harness pin is stale (a98504f, `v0.6.14`; P3 consumes `v0.6.17`). Refreshing it is a separate change.
+3. P3's own open items that P7 cannot close: findings not filed upstream; the PARTIAL oracles; the blocked encrypted OpenTodo variants; the stale statements in P3 evidence files noted in its backlog; the OpenTodo readiness preflight.
+4. Not proven by P7: run conclusions and attempts were not re-checked (no API read of P3 was available); "official, unmodified APKs" and "not reported upstream" are P3's statements. The file-level `last_verified` in governance/sources.json is unchanged on purpose, because the generated matrices under `products/` copy it.
 
 ## D-08 Release tag (owner item)
 
