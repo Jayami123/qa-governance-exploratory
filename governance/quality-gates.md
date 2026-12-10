@@ -1,8 +1,8 @@
-Decision: Each repository's gates are listed from its live workflow files as read on 2026-11-29; a green workflow is a check result, not a release approval.
+Decision: Each repository's gates are listed from its live workflow files as read on 2026-11-29 (the P3 row on 2026-12-10); a green workflow is a check result, not a release approval.
 Evidence: governance/sources.json; .github/workflows/governance.yml; https://github.com/Jayami123/qa-governance-exploratory/actions/runs/46235205334
 Confidence: High - the job inventory was read from the workflow files on the sibling mains pinned in governance/sources.json; what each job proves is read from its name and trigger only.
-Scope: the six sibling repositories at the pins in governance/sources.json, plus P7 itself; no product is started and no product secret is used by P7.
-Last verified: 2026-11-29 12:15 Asia/Colombo
+Scope: the seven sibling repositories at the pins in governance/sources.json (P3 at 4f04420), plus P7 itself; no product is started and no product secret is used by P7.
+Last verified: 2026-12-10 08:36 Asia/Colombo
 
 # Quality gates
 
@@ -31,6 +31,7 @@ Each row lists the workflow file, its name and triggers, and its job IDs as decl
 | api-webhook-db-test-suite (P2) | ci.yml | ci | pull_request, push, workflow_dispatch | changes, api, env-check, p2-cal, p2-doc, p2-med, p2-tw, gate |
 | api-webhook-db-test-suite (P2) | p2-doc-serial.yml | p2-doc-serial | schedule, workflow_dispatch | doc-serial |
 | api-webhook-db-test-suite (P2) | tw-study.yml | tw-study | schedule, workflow_dispatch | tw-study |
+| mobile-appium-wdio-suite (P3, 4f04420) | pr.yml | pr | pull_request, push | check, p3-foundation-spike, p3-ot-smoke, p3-af-smoke, p3-bw-smoke, and lane jobs prefixed p3-ot-l, p3-af-l and p3-bw-l (some with matrices; see file) |
 | ai-agent-mcp-eval-suite (P4) | pr.yml | pr | pull_request, push | stub, l1 and l2 lanes, l3 lanes (see file) |
 | ai-agent-mcp-eval-suite (P4) | nightly.yml | nightly-gemma | schedule, workflow_dispatch | l4-openclaw-full, gemma, gemma-measured-mattermost |
 | appsec-devsecops-pipeline (P5) | ci.yml | ci | pull_request, push, workflow_dispatch | changes, foundation, p5-cal, p5-doc, p5-med, p5-tw, p5-tw-iso, p5-x, p5-scans, gate |
@@ -43,5 +44,5 @@ Each row lists the workflow file, its name and triggers, and its job IDs as decl
 
 ## Notes
 
-- P3 (mobile-appium-wdio-suite) is not in the table: it exists on main with Lane 0. P7 does not gate it (see governance/decisions.md, D-01).
+- P3 (mobile-appium-wdio-suite) is in the table at its pin: its single workflow is read from the pinned file, and its jobs run Android emulators, which P7 never starts. P7 does not gate it and gives it no readiness call (see governance/decisions.md, D-17).
 - The governance job in this repository is the only job P7 owns. Sibling jobs are cited, not re-run.
