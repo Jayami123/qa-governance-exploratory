@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Phase 1 evidence spine. Pins were read from each sibling repository's main head and tag refs on 2026-11-29 (git ls-remote, anonymous read). Tags are peeled to their commit. Suite run IDs are the ones cited in the P5 findings ledger; they are inventory entries checked for format and membership offline, not live HTTP checks. Releases are not inventoried: sibling tags exist, no GitHub Release objects were read.",
+  "note": "Phase 1 evidence spine. Pins were read from each sibling repository's main head and tag refs on 2026-11-29 (git ls-remote, anonymous read). Tags are peeled to their commit. Suite run IDs are the ones cited in the P5 findings ledger; they are inventory entries checked for format and membership offline, not live HTTP checks. Releases are not inventoried: sibling tags exist, no GitHub Release objects were read. The P3 entry was re-pinned on 2026-12-10 (git ls-remote and a clone, anonymous read); the other suite pins are as of 2026-11-29.",
   "repository": "Jayami123/qa-governance-exploratory",
   "timezone": "Asia/Colombo",
   "last_verified": "2026-11-29 12:20 Asia/Colombo",
@@ -54,11 +54,31 @@
     },
     "mobile-appium-wdio-suite": {
       "role": "P3",
-      "main": "eaef73d2acbf47d3fdca27955dc005ec6ad7d615",
-      "tags": {},
+      "main": "4f04420b0af8a80fba54eaa0ecb80c0dabf33d57",
+      "tags": {
+        "p3-closeout": "4f04420b0af8a80fba54eaa0ecb80c0dabf33d57"
+      },
       "releases": [],
-      "runs": [],
-      "note": "Exists with Lane 0 on main. Not a P7 product pack in v2.0 (P3 excluded with rationale). See governance/decisions.md."
+      "runs": [
+        47494056503,
+        47566034207,
+        47578157011,
+        47620378483,
+        47620614048,
+        47622089882,
+        47642927636,
+        47644013449,
+        47699443484,
+        47701323764,
+        48086004344,
+        48103372590,
+        48151065909,
+        48155927301,
+        48236191998
+      ],
+      "run_source": "run IDs in governance/inventory/p3-cases.csv: the last counted run the P3 closeout table (docs/evidence/p3-closeout.md at 4f04420) lists for each case. Their outcomes are as P3's evidence files state; P7 did not read the job logs, and sibling run data was not re-checked through the API.",
+      "release_note": "p3-closeout is an annotated tag (tag object 25618cea714e8be6c9a2b7cdd06b9fa27dd4771c) that peels to 4f04420, the same commit as main. No GitHub Release object was read; releases stays empty.",
+      "note": "P3 is a sibling suite, not a pack: it is pinned, snapshotted, audited and listed in the gates table, and has no products/ folder and no readiness call. Pinned on 2026-12-10 08:32 Asia/Colombo (the file-level last_verified is unchanged because it feeds the generated matrices). See governance/decisions.md, D-17."
     },
     "ai-agent-mcp-eval-suite": {
       "role": "P4",
